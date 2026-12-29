@@ -1,0 +1,488 @@
+[
+  {
+    "plate_code": "01",
+    "name": "Adana",
+    "slug": "adana",
+    "svg_path_id": "TR-01"
+  },
+  {
+    "plate_code": "02",
+    "name": "Adıyaman",
+    "slug": "adiyaman",
+    "svg_path_id": "TR-02"
+  },
+  {
+    "plate_code": "03",
+    "name": "Afyonkarahisar",
+    "slug": "afyonkarahisar",
+    "svg_path_id": "TR-03"
+  },
+  {
+    "plate_code": "04",
+    "name": "Ağrı",
+    "slug": "agri",
+    "svg_path_id": "TR-04"
+  },
+  {
+    "plate_code": "05",
+    "name": "Amasya",
+    "slug": "amasya",
+    "svg_path_id": "TR-05"
+  },
+  {
+    "plate_code": "06",
+    "name": "Ankara",
+    "slug": "ankara",
+    "svg_path_id": "TR-06"
+  },
+  {
+    "plate_code": "07",
+    "name": "Antalya",
+    "slug": "antalya",
+    "svg_path_id": "TR-07"
+  },
+  {
+    "plate_code": "08",
+    "name": "Artvin",
+    "slug": "artvin",
+    "svg_path_id": "TR-08"
+  },
+  {
+    "plate_code": "09",
+    "name": "Aydın",
+    "slug": "aydin",
+    "svg_path_id": "TR-09"
+  },
+  {
+    "plate_code": "10",
+    "name": "Balıkesir",
+    "slug": "balikesir",
+    "svg_path_id": "TR-10"
+  },
+  {
+    "plate_code": "11",
+    "name": "Bilecik",
+    "slug": "bilecik",
+    "svg_path_id": "TR-11"
+  },
+  {
+    "plate_code": "12",
+    "name": "Bingöl",
+    "slug": "bingol",
+    "svg_path_id": "TR-12"
+  },
+  {
+    "plate_code": "13",
+    "name": "Bitlis",
+    "slug": "bitlis",
+    "svg_path_id": "TR-13"
+  },
+  {
+    "plate_code": "14",
+    "name": "Bolu",
+    "slug": "bolu",
+    "svg_path_id": "TR-14"
+  },
+  {
+    "plate_code": "15",
+    "name": "Burdur",
+    "slug": "burdur",
+    "svg_path_id": "TR-15"
+  },
+  {
+    "plate_code": "16",
+    "name": "Bursa",
+    "slug": "bursa",
+    "svg_path_id": "TR-16"
+  },
+  {
+    "plate_code": "17",
+    "name": "Çanakkale",
+    "slug": "canakkale",
+    "svg_path_id": "TR-17"
+  },
+  {
+    "plate_code": "18",
+    "name": "Çankırı",
+    "slug": "cankiri",
+    "svg_path_id": "TR-18"
+  },
+  {
+    "plate_code": "19",
+    "name": "Çorum",
+    "slug": "corum",
+    "svg_path_id": "TR-19"
+  },
+  {
+    "plate_code": "20",
+    "name": "Denizli",
+    "slug": "denizli",
+    "svg_path_id": "TR-20"
+  },
+  {
+    "plate_code": "21",
+    "name": "Diyarbakır",
+    "slug": "diyarbakir",
+    "svg_path_id": "TR-21"
+  },
+  {
+    "plate_code": "22",
+    "name": "Edirne",
+    "slug": "edirne",
+    "svg_path_id": "TR-22"
+  },
+  {
+    "plate_code": "23",
+    "name": "Elazığ",
+    "slug": "elazig",
+    "svg_path_id": "TR-23"
+  },
+  {
+    "plate_code": "24",
+    "name": "Erzincan",
+    "slug": "erzincan",
+    "svg_path_id": "TR-24"
+  },
+  {
+    "plate_code": "25",
+    "name": "Erzurum",
+    "slug": "erzurum",
+    "svg_path_id": "TR-25"
+  },
+  {
+    "plate_code": "26",
+    "name": "Eskişehir",
+    "slug": "eskisehir",
+    "svg_path_id": "TR-26"
+  },
+  {
+    "plate_code": "27",
+    "name": "Gaziantep",
+    "slug": "gaziantep",
+    "svg_path_id": "TR-27"
+  },
+  {
+    "plate_code": "28",
+    "name": "Giresun",
+    "slug": "giresun",
+    "svg_path_id": "TR-28"
+  },
+  {
+    "plate_code": "29",
+    "name": "Gümüşhane",
+    "slug": "gumushane",
+    "svg_path_id": "TR-29"
+  },
+  {
+    "plate_code": "30",
+    "name": "Hakkari",
+    "slug": "hakkari",
+    "svg_path_id": "TR-30"
+  },
+  {
+    "plate_code": "31",
+    "name": "Hatay",
+    "slug": "hatay",
+    "svg_path_id": "TR-31"
+  },
+  {
+    "plate_code": "32",
+    "name": "Isparta",
+    "slug": "isparta",
+    "svg_path_id": "TR-32"
+  },
+  {
+    "plate_code": "33",
+    "name": "Mersin",
+    "slug": "mersin",
+    "svg_path_id": "TR-33"
+  },
+  {
+    "plate_code": "34",
+    "name": "İstanbul",
+    "slug": "istanbul",
+    "svg_path_id": "TR-34"
+  },
+  {
+    "plate_code": "35",
+    "name": "İzmir",
+    "slug": "izmir",
+    "svg_path_id": "TR-35"
+  },
+  {
+    "plate_code": "36",
+    "name": "Kars",
+    "slug": "kars",
+    "svg_path_id": "TR-36"
+  },
+  {
+    "plate_code": "37",
+    "name": "Kastamonu",
+    "slug": "kastamonu",
+    "svg_path_id": "TR-37"
+  },
+  {
+    "plate_code": "38",
+    "name": "Kayseri",
+    "slug": "kayseri",
+    "svg_path_id": "TR-38"
+  },
+  {
+    "plate_code": "39",
+    "name": "Kırklareli",
+    "slug": "kirklareli",
+    "svg_path_id": "TR-39"
+  },
+  {
+    "plate_code": "40",
+    "name": "Kırşehir",
+    "slug": "kirsehir",
+    "svg_path_id": "TR-40"
+  },
+  {
+    "plate_code": "41",
+    "name": "Kocaeli",
+    "slug": "kocaeli",
+    "svg_path_id": "TR-41"
+  },
+  {
+    "plate_code": "42",
+    "name": "Konya",
+    "slug": "konya",
+    "svg_path_id": "TR-42"
+  },
+  {
+    "plate_code": "43",
+    "name": "Kütahya",
+    "slug": "kutahya",
+    "svg_path_id": "TR-43"
+  },
+  {
+    "plate_code": "44",
+    "name": "Malatya",
+    "slug": "malatya",
+    "svg_path_id": "TR-44"
+  },
+  {
+    "plate_code": "45",
+    "name": "Manisa",
+    "slug": "manisa",
+    "svg_path_id": "TR-45"
+  },
+  {
+    "plate_code": "46",
+    "name": "Kahramanmaraş",
+    "slug": "kahramanmaras",
+    "svg_path_id": "TR-46"
+  },
+  {
+    "plate_code": "47",
+    "name": "Mardin",
+    "slug": "mardin",
+    "svg_path_id": "TR-47"
+  },
+  {
+    "plate_code": "48",
+    "name": "Muğla",
+    "slug": "mugla",
+    "svg_path_id": "TR-48"
+  },
+  {
+    "plate_code": "49",
+    "name": "Muş",
+    "slug": "mus",
+    "svg_path_id": "TR-49"
+  },
+  {
+    "plate_code": "50",
+    "name": "Nevşehir",
+    "slug": "nevsehir",
+    "svg_path_id": "TR-50"
+  },
+  {
+    "plate_code": "51",
+    "name": "Niğde",
+    "slug": "nigde",
+    "svg_path_id": "TR-51"
+  },
+  {
+    "plate_code": "52",
+    "name": "Ordu",
+    "slug": "ordu",
+    "svg_path_id": "TR-52"
+  },
+  {
+    "plate_code": "53",
+    "name": "Rize",
+    "slug": "rize",
+    "svg_path_id": "TR-53"
+  },
+  {
+    "plate_code": "54",
+    "name": "Sakarya",
+    "slug": "sakarya",
+    "svg_path_id": "TR-54"
+  },
+  {
+    "plate_code": "55",
+    "name": "Samsun",
+    "slug": "samsun",
+    "svg_path_id": "TR-55"
+  },
+  {
+    "plate_code": "56",
+    "name": "Siirt",
+    "slug": "siirt",
+    "svg_path_id": "TR-56"
+  },
+  {
+    "plate_code": "57",
+    "name": "Sinop",
+    "slug": "sinop",
+    "svg_path_id": "TR-57"
+  },
+  {
+    "plate_code": "58",
+    "name": "Sivas",
+    "slug": "sivas",
+    "svg_path_id": "TR-58"
+  },
+  {
+    "plate_code": "59",
+    "name": "Tekirdağ",
+    "slug": "tekirdag",
+    "svg_path_id": "TR-59"
+  },
+  {
+    "plate_code": "60",
+    "name": "Tokat",
+    "slug": "tokat",
+    "svg_path_id": "TR-60"
+  },
+  {
+    "plate_code": "61",
+    "name": "Trabzon",
+    "slug": "trabzon",
+    "svg_path_id": "TR-61"
+  },
+  {
+    "plate_code": "62",
+    "name": "Tunceli",
+    "slug": "tunceli",
+    "svg_path_id": "TR-62"
+  },
+  {
+    "plate_code": "63",
+    "name": "Şanlıurfa",
+    "slug": "sanliurfa",
+    "svg_path_id": "TR-63"
+  },
+  {
+    "plate_code": "64",
+    "name": "Uşak",
+    "slug": "usak",
+    "svg_path_id": "TR-64"
+  },
+  {
+    "plate_code": "65",
+    "name": "Van",
+    "slug": "van",
+    "svg_path_id": "TR-65"
+  },
+  {
+    "plate_code": "66",
+    "name": "Yozgat",
+    "slug": "yozgat",
+    "svg_path_id": "TR-66"
+  },
+  {
+    "plate_code": "67",
+    "name": "Zonguldak",
+    "slug": "zonguldak",
+    "svg_path_id": "TR-67"
+  },
+  {
+    "plate_code": "68",
+    "name": "Aksaray",
+    "slug": "aksaray",
+    "svg_path_id": "TR-68"
+  },
+  {
+    "plate_code": "69",
+    "name": "Bayburt",
+    "slug": "bayburt",
+    "svg_path_id": "TR-69"
+  },
+  {
+    "plate_code": "70",
+    "name": "Karaman",
+    "slug": "karaman",
+    "svg_path_id": "TR-70"
+  },
+  {
+    "plate_code": "71",
+    "name": "Kırıkkale",
+    "slug": "kirikkale",
+    "svg_path_id": "TR-71"
+  },
+  {
+    "plate_code": "72",
+    "name": "Batman",
+    "slug": "batman",
+    "svg_path_id": "TR-72"
+  },
+  {
+    "plate_code": "73",
+    "name": "Şırnak",
+    "slug": "sirnak",
+    "svg_path_id": "TR-73"
+  },
+  {
+    "plate_code": "74",
+    "name": "Bartın",
+    "slug": "bartin",
+    "svg_path_id": "TR-74"
+  },
+  {
+    "plate_code": "75",
+    "name": "Ardahan",
+    "slug": "ardahan",
+    "svg_path_id": "TR-75"
+  },
+  {
+    "plate_code": "76",
+    "name": "Iğdır",
+    "slug": "igdir",
+    "svg_path_id": "TR-76"
+  },
+  {
+    "plate_code": "77",
+    "name": "Yalova",
+    "slug": "yalova",
+    "svg_path_id": "TR-77"
+  },
+  {
+    "plate_code": "78",
+    "name": "Karabük",
+    "slug": "karabuk",
+    "svg_path_id": "TR-78"
+  },
+  {
+    "plate_code": "79",
+    "name": "Kilis",
+    "slug": "kilis",
+    "svg_path_id": "TR-79"
+  },
+  {
+    "plate_code": "80",
+    "name": "Osmaniye",
+    "slug": "osmaniye",
+    "svg_path_id": "TR-80"
+  },
+  {
+    "plate_code": "81",
+    "name": "Düzce",
+    "slug": "duzce",
+    "svg_path_id": "TR-81"
+  }
+]

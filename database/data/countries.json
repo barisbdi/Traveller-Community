@@ -1,0 +1,1190 @@
+[
+  {
+    "plate_code": "AF",
+    "name": "Afganistan",
+    "slug": "afganistan",
+    "svg_path_id": "C-AF"
+  },
+  {
+    "plate_code": "DE",
+    "name": "Almanya",
+    "slug": "almanya",
+    "svg_path_id": "C-DE"
+  },
+  {
+    "plate_code": "US",
+    "name": "Amerika Birleşik Devletleri",
+    "slug": "amerika-birlesik-devletleri",
+    "svg_path_id": "C-US"
+  },
+  {
+    "plate_code": "AD",
+    "name": "Andorra",
+    "slug": "andorra",
+    "svg_path_id": "C-AD"
+  },
+  {
+    "plate_code": "AO",
+    "name": "Angola",
+    "slug": "angola",
+    "svg_path_id": "C-AO"
+  },
+  {
+    "plate_code": "AG",
+    "name": "Antigua ve Barbuda",
+    "slug": "antigua-ve-barbuda",
+    "svg_path_id": "C-AG"
+  },
+  {
+    "plate_code": "AR",
+    "name": "Arjantin",
+    "slug": "arjantin",
+    "svg_path_id": "C-AR"
+  },
+  {
+    "plate_code": "AL",
+    "name": "Arnavutluk",
+    "slug": "arnavutluk",
+    "svg_path_id": "C-AL"
+  },
+  {
+    "plate_code": "AU",
+    "name": "Avustralya",
+    "slug": "avustralya",
+    "svg_path_id": "C-AU"
+  },
+  {
+    "plate_code": "AT",
+    "name": "Avusturya",
+    "slug": "avusturya",
+    "svg_path_id": "C-AT"
+  },
+  {
+    "plate_code": "AZ",
+    "name": "Azerbaycan",
+    "slug": "azerbaycan",
+    "svg_path_id": "C-AZ"
+  },
+  {
+    "plate_code": "BS",
+    "name": "Bahamalar",
+    "slug": "bahamalar",
+    "svg_path_id": "C-BS"
+  },
+  {
+    "plate_code": "BH",
+    "name": "Bahreyn",
+    "slug": "bahreyn",
+    "svg_path_id": "C-BH"
+  },
+  {
+    "plate_code": "BD",
+    "name": "Bangladeş",
+    "slug": "banglades",
+    "svg_path_id": "C-BD"
+  },
+  {
+    "plate_code": "BB",
+    "name": "Barbados",
+    "slug": "barbados",
+    "svg_path_id": "C-BB"
+  },
+  {
+    "plate_code": "BY",
+    "name": "Belarus",
+    "slug": "belarus",
+    "svg_path_id": "C-BY"
+  },
+  {
+    "plate_code": "BE",
+    "name": "Belçika",
+    "slug": "belcika",
+    "svg_path_id": "C-BE"
+  },
+  {
+    "plate_code": "BZ",
+    "name": "Belize",
+    "slug": "belize",
+    "svg_path_id": "C-BZ"
+  },
+  {
+    "plate_code": "BJ",
+    "name": "Benin",
+    "slug": "benin",
+    "svg_path_id": "C-BJ"
+  },
+  {
+    "plate_code": "AE",
+    "name": "Birleşik Arap Emirlikleri",
+    "slug": "birlesik-arap-emirlikleri",
+    "svg_path_id": "C-AE"
+  },
+  {
+    "plate_code": "GB",
+    "name": "Birleşik Krallık",
+    "slug": "birlesik-krallik",
+    "svg_path_id": "C-GB"
+  },
+  {
+    "plate_code": "BO",
+    "name": "Bolivya",
+    "slug": "bolivya",
+    "svg_path_id": "C-BO"
+  },
+  {
+    "plate_code": "BA",
+    "name": "Bosna-Hersek",
+    "slug": "bosna-hersek",
+    "svg_path_id": "C-BA"
+  },
+  {
+    "plate_code": "BW",
+    "name": "Botsvana",
+    "slug": "botsvana",
+    "svg_path_id": "C-BW"
+  },
+  {
+    "plate_code": "BR",
+    "name": "Brezilya",
+    "slug": "brezilya",
+    "svg_path_id": "C-BR"
+  },
+  {
+    "plate_code": "BN",
+    "name": "Brunei",
+    "slug": "brunei",
+    "svg_path_id": "C-BN"
+  },
+  {
+    "plate_code": "BG",
+    "name": "Bulgaristan",
+    "slug": "bulgaristan",
+    "svg_path_id": "C-BG"
+  },
+  {
+    "plate_code": "BF",
+    "name": "Burkina Faso",
+    "slug": "burkina-faso",
+    "svg_path_id": "C-BF"
+  },
+  {
+    "plate_code": "BI",
+    "name": "Burundi",
+    "slug": "burundi",
+    "svg_path_id": "C-BI"
+  },
+  {
+    "plate_code": "BT",
+    "name": "Butan",
+    "slug": "butan",
+    "svg_path_id": "C-BT"
+  },
+  {
+    "plate_code": "DZ",
+    "name": "Cezayir",
+    "slug": "cezayir",
+    "svg_path_id": "C-DZ"
+  },
+  {
+    "plate_code": "DJ",
+    "name": "Cibuti",
+    "slug": "cibuti",
+    "svg_path_id": "C-DJ"
+  },
+  {
+    "plate_code": "TD",
+    "name": "Çad",
+    "slug": "cad",
+    "svg_path_id": "C-TD"
+  },
+  {
+    "plate_code": "CZ",
+    "name": "Çekya",
+    "slug": "cekya",
+    "svg_path_id": "C-CZ"
+  },
+  {
+    "plate_code": "CN",
+    "name": "Çin",
+    "slug": "cin",
+    "svg_path_id": "C-CN"
+  },
+  {
+    "plate_code": "DK",
+    "name": "Danimarka",
+    "slug": "danimarka",
+    "svg_path_id": "C-DK"
+  },
+  {
+    "plate_code": "CD",
+    "name": "Demokratik Kongo Cumhuriyeti",
+    "slug": "demokratik-kongo-cumhuriyeti",
+    "svg_path_id": "C-CD"
+  },
+  {
+    "plate_code": "TL",
+    "name": "Doğu Timor",
+    "slug": "dogu-timor",
+    "svg_path_id": "C-TL"
+  },
+  {
+    "plate_code": "DO",
+    "name": "Dominik Cumhuriyeti",
+    "slug": "dominik-cumhuriyeti",
+    "svg_path_id": "C-DO"
+  },
+  {
+    "plate_code": "DM",
+    "name": "Dominika",
+    "slug": "dominika",
+    "svg_path_id": "C-DM"
+  },
+  {
+    "plate_code": "EC",
+    "name": "Ekvador",
+    "slug": "ekvador",
+    "svg_path_id": "C-EC"
+  },
+  {
+    "plate_code": "GQ",
+    "name": "Ekvator Ginesi",
+    "slug": "ekvator-ginesi",
+    "svg_path_id": "C-GQ"
+  },
+  {
+    "plate_code": "SV",
+    "name": "El Salvador",
+    "slug": "el-salvador",
+    "svg_path_id": "C-SV"
+  },
+  {
+    "plate_code": "ID",
+    "name": "Endonezya",
+    "slug": "endonezya",
+    "svg_path_id": "C-ID"
+  },
+  {
+    "plate_code": "ER",
+    "name": "Eritre",
+    "slug": "eritre",
+    "svg_path_id": "C-ER"
+  },
+  {
+    "plate_code": "AM",
+    "name": "Ermenistan",
+    "slug": "ermenistan",
+    "svg_path_id": "C-AM"
+  },
+  {
+    "plate_code": "EE",
+    "name": "Estonya",
+    "slug": "estonya",
+    "svg_path_id": "C-EE"
+  },
+  {
+    "plate_code": "SZ",
+    "name": "Esvatini",
+    "slug": "esvatini",
+    "svg_path_id": "C-SZ"
+  },
+  {
+    "plate_code": "ET",
+    "name": "Etiyopya",
+    "slug": "etiyopya",
+    "svg_path_id": "C-ET"
+  },
+  {
+    "plate_code": "MA",
+    "name": "Fas",
+    "slug": "fas",
+    "svg_path_id": "C-MA"
+  },
+  {
+    "plate_code": "FJ",
+    "name": "Fiji",
+    "slug": "fiji",
+    "svg_path_id": "C-FJ"
+  },
+  {
+    "plate_code": "CI",
+    "name": "Fildişi Sahili",
+    "slug": "fildisi-sahili",
+    "svg_path_id": "C-CI"
+  },
+  {
+    "plate_code": "PH",
+    "name": "Filipinler",
+    "slug": "filipinler",
+    "svg_path_id": "C-PH"
+  },
+  {
+    "plate_code": "PS",
+    "name": "Filistin",
+    "slug": "filistin",
+    "svg_path_id": "C-PS"
+  },
+  {
+    "plate_code": "FI",
+    "name": "Finlandiya",
+    "slug": "finlandiya",
+    "svg_path_id": "C-FI"
+  },
+  {
+    "plate_code": "FR",
+    "name": "Fransa",
+    "slug": "fransa",
+    "svg_path_id": "C-FR"
+  },
+  {
+    "plate_code": "GA",
+    "name": "Gabon",
+    "slug": "gabon",
+    "svg_path_id": "C-GA"
+  },
+  {
+    "plate_code": "GM",
+    "name": "Gambiya",
+    "slug": "gambiya",
+    "svg_path_id": "C-GM"
+  },
+  {
+    "plate_code": "GH",
+    "name": "Gana",
+    "slug": "gana",
+    "svg_path_id": "C-GH"
+  },
+  {
+    "plate_code": "GN",
+    "name": "Gine",
+    "slug": "gine",
+    "svg_path_id": "C-GN"
+  },
+  {
+    "plate_code": "GW",
+    "name": "Gine-Bissau",
+    "slug": "gine-bissau",
+    "svg_path_id": "C-GW"
+  },
+  {
+    "plate_code": "GD",
+    "name": "Grenada",
+    "slug": "grenada",
+    "svg_path_id": "C-GD"
+  },
+  {
+    "plate_code": "GT",
+    "name": "Guatemala",
+    "slug": "guatemala",
+    "svg_path_id": "C-GT"
+  },
+  {
+    "plate_code": "GY",
+    "name": "Guyana",
+    "slug": "guyana",
+    "svg_path_id": "C-GY"
+  },
+  {
+    "plate_code": "ZA",
+    "name": "Güney Afrika",
+    "slug": "guney-afrika",
+    "svg_path_id": "C-ZA"
+  },
+  {
+    "plate_code": "KR",
+    "name": "Güney Kore",
+    "slug": "guney-kore",
+    "svg_path_id": "C-KR"
+  },
+  {
+    "plate_code": "SS",
+    "name": "Güney Sudan",
+    "slug": "guney-sudan",
+    "svg_path_id": "C-SS"
+  },
+  {
+    "plate_code": "GE",
+    "name": "Gürcistan",
+    "slug": "gurcistan",
+    "svg_path_id": "C-GE"
+  },
+  {
+    "plate_code": "HT",
+    "name": "Haiti",
+    "slug": "haiti",
+    "svg_path_id": "C-HT"
+  },
+  {
+    "plate_code": "HR",
+    "name": "Hırvatistan",
+    "slug": "hirvatistan",
+    "svg_path_id": "C-HR"
+  },
+  {
+    "plate_code": "IN",
+    "name": "Hindistan",
+    "slug": "hindistan",
+    "svg_path_id": "C-IN"
+  },
+  {
+    "plate_code": "NL",
+    "name": "Hollanda",
+    "slug": "hollanda",
+    "svg_path_id": "C-NL"
+  },
+  {
+    "plate_code": "HN",
+    "name": "Honduras",
+    "slug": "honduras",
+    "svg_path_id": "C-HN"
+  },
+  {
+    "plate_code": "IQ",
+    "name": "Irak",
+    "slug": "irak",
+    "svg_path_id": "C-IQ"
+  },
+  {
+    "plate_code": "IR",
+    "name": "İran",
+    "slug": "iran",
+    "svg_path_id": "C-IR"
+  },
+  {
+    "plate_code": "IE",
+    "name": "İrlanda",
+    "slug": "irlanda",
+    "svg_path_id": "C-IE"
+  },
+  {
+    "plate_code": "ES",
+    "name": "İspanya",
+    "slug": "ispanya",
+    "svg_path_id": "C-ES"
+  },
+  {
+    "plate_code": "IL",
+    "name": "İsrail",
+    "slug": "israil",
+    "svg_path_id": "C-IL"
+  },
+  {
+    "plate_code": "SE",
+    "name": "İsveç",
+    "slug": "isvec",
+    "svg_path_id": "C-SE"
+  },
+  {
+    "plate_code": "CH",
+    "name": "İsviçre",
+    "slug": "isvicre",
+    "svg_path_id": "C-CH"
+  },
+  {
+    "plate_code": "IT",
+    "name": "İtalya",
+    "slug": "italya",
+    "svg_path_id": "C-IT"
+  },
+  {
+    "plate_code": "IS",
+    "name": "İzlanda",
+    "slug": "izlanda",
+    "svg_path_id": "C-IS"
+  },
+  {
+    "plate_code": "JM",
+    "name": "Jamaika",
+    "slug": "jamaika",
+    "svg_path_id": "C-JM"
+  },
+  {
+    "plate_code": "JP",
+    "name": "Japonya",
+    "slug": "japonya",
+    "svg_path_id": "C-JP"
+  },
+  {
+    "plate_code": "KH",
+    "name": "Kamboçya",
+    "slug": "kambocya",
+    "svg_path_id": "C-KH"
+  },
+  {
+    "plate_code": "CM",
+    "name": "Kamerun",
+    "slug": "kamerun",
+    "svg_path_id": "C-CM"
+  },
+  {
+    "plate_code": "CA",
+    "name": "Kanada",
+    "slug": "kanada",
+    "svg_path_id": "C-CA"
+  },
+  {
+    "plate_code": "ME",
+    "name": "Karadağ",
+    "slug": "karadag",
+    "svg_path_id": "C-ME"
+  },
+  {
+    "plate_code": "QA",
+    "name": "Katar",
+    "slug": "katar",
+    "svg_path_id": "C-QA"
+  },
+  {
+    "plate_code": "KZ",
+    "name": "Kazakistan",
+    "slug": "kazakistan",
+    "svg_path_id": "C-KZ"
+  },
+  {
+    "plate_code": "KE",
+    "name": "Kenya",
+    "slug": "kenya",
+    "svg_path_id": "C-KE"
+  },
+  {
+    "plate_code": "CY",
+    "name": "Kıbrıs",
+    "slug": "kibris",
+    "svg_path_id": "C-CY"
+  },
+  {
+    "plate_code": "KG",
+    "name": "Kırgızistan",
+    "slug": "kirgizistan",
+    "svg_path_id": "C-KG"
+  },
+  {
+    "plate_code": "KI",
+    "name": "Kiribati",
+    "slug": "kiribati",
+    "svg_path_id": "C-KI"
+  },
+  {
+    "plate_code": "CO",
+    "name": "Kolombiya",
+    "slug": "kolombiya",
+    "svg_path_id": "C-CO"
+  },
+  {
+    "plate_code": "KM",
+    "name": "Komorlar",
+    "slug": "komorlar",
+    "svg_path_id": "C-KM"
+  },
+  {
+    "plate_code": "CG",
+    "name": "Kongo Cumhuriyeti",
+    "slug": "kongo-cumhuriyeti",
+    "svg_path_id": "C-CG"
+  },
+  {
+    "plate_code": "XK",
+    "name": "Kosova",
+    "slug": "kosova",
+    "svg_path_id": "C-XK"
+  },
+  {
+    "plate_code": "CR",
+    "name": "Kosta Rika",
+    "slug": "kosta-rika",
+    "svg_path_id": "C-CR"
+  },
+  {
+    "plate_code": "KW",
+    "name": "Kuveyt",
+    "slug": "kuveyt",
+    "svg_path_id": "C-KW"
+  },
+  {
+    "plate_code": "XN",
+    "name": "Kuzey Kıbrıs",
+    "slug": "kuzey-kibris",
+    "svg_path_id": "C-XN"
+  },
+  {
+    "plate_code": "KP",
+    "name": "Kuzey Kore",
+    "slug": "kuzey-kore",
+    "svg_path_id": "C-KP"
+  },
+  {
+    "plate_code": "MK",
+    "name": "Kuzey Makedonya",
+    "slug": "kuzey-makedonya",
+    "svg_path_id": "C-MK"
+  },
+  {
+    "plate_code": "CU",
+    "name": "Küba",
+    "slug": "kuba",
+    "svg_path_id": "C-CU"
+  },
+  {
+    "plate_code": "LA",
+    "name": "Laos",
+    "slug": "laos",
+    "svg_path_id": "C-LA"
+  },
+  {
+    "plate_code": "LS",
+    "name": "Lesotho",
+    "slug": "lesotho",
+    "svg_path_id": "C-LS"
+  },
+  {
+    "plate_code": "LV",
+    "name": "Letonya",
+    "slug": "letonya",
+    "svg_path_id": "C-LV"
+  },
+  {
+    "plate_code": "LR",
+    "name": "Liberya",
+    "slug": "liberya",
+    "svg_path_id": "C-LR"
+  },
+  {
+    "plate_code": "LY",
+    "name": "Libya",
+    "slug": "libya",
+    "svg_path_id": "C-LY"
+  },
+  {
+    "plate_code": "LI",
+    "name": "Liechtenstein",
+    "slug": "liechtenstein",
+    "svg_path_id": "C-LI"
+  },
+  {
+    "plate_code": "LT",
+    "name": "Litvanya",
+    "slug": "litvanya",
+    "svg_path_id": "C-LT"
+  },
+  {
+    "plate_code": "LB",
+    "name": "Lübnan",
+    "slug": "lubnan",
+    "svg_path_id": "C-LB"
+  },
+  {
+    "plate_code": "LU",
+    "name": "Lüksemburg",
+    "slug": "luksemburg",
+    "svg_path_id": "C-LU"
+  },
+  {
+    "plate_code": "HU",
+    "name": "Macaristan",
+    "slug": "macaristan",
+    "svg_path_id": "C-HU"
+  },
+  {
+    "plate_code": "MG",
+    "name": "Madagaskar",
+    "slug": "madagaskar",
+    "svg_path_id": "C-MG"
+  },
+  {
+    "plate_code": "MW",
+    "name": "Malavi",
+    "slug": "malavi",
+    "svg_path_id": "C-MW"
+  },
+  {
+    "plate_code": "MV",
+    "name": "Maldivler",
+    "slug": "maldivler",
+    "svg_path_id": "C-MV"
+  },
+  {
+    "plate_code": "MY",
+    "name": "Malezya",
+    "slug": "malezya",
+    "svg_path_id": "C-MY"
+  },
+  {
+    "plate_code": "ML",
+    "name": "Mali",
+    "slug": "mali",
+    "svg_path_id": "C-ML"
+  },
+  {
+    "plate_code": "MT",
+    "name": "Malta",
+    "slug": "malta",
+    "svg_path_id": "C-MT"
+  },
+  {
+    "plate_code": "MH",
+    "name": "Marshall Adaları",
+    "slug": "marshall-adalari",
+    "svg_path_id": "C-MH"
+  },
+  {
+    "plate_code": "MU",
+    "name": "Mauritius",
+    "slug": "mauritius",
+    "svg_path_id": "C-MU"
+  },
+  {
+    "plate_code": "MX",
+    "name": "Meksika",
+    "slug": "meksika",
+    "svg_path_id": "C-MX"
+  },
+  {
+    "plate_code": "EG",
+    "name": "Mısır",
+    "slug": "misir",
+    "svg_path_id": "C-EG"
+  },
+  {
+    "plate_code": "FM",
+    "name": "Mikronezya",
+    "slug": "mikronezya",
+    "svg_path_id": "C-FM"
+  },
+  {
+    "plate_code": "MN",
+    "name": "Moğolistan",
+    "slug": "mogolistan",
+    "svg_path_id": "C-MN"
+  },
+  {
+    "plate_code": "MD",
+    "name": "Moldova",
+    "slug": "moldova",
+    "svg_path_id": "C-MD"
+  },
+  {
+    "plate_code": "MC",
+    "name": "Monako",
+    "slug": "monako",
+    "svg_path_id": "C-MC"
+  },
+  {
+    "plate_code": "MR",
+    "name": "Moritanya",
+    "slug": "moritanya",
+    "svg_path_id": "C-MR"
+  },
+  {
+    "plate_code": "MZ",
+    "name": "Mozambik",
+    "slug": "mozambik",
+    "svg_path_id": "C-MZ"
+  },
+  {
+    "plate_code": "MM",
+    "name": "Myanmar",
+    "slug": "myanmar",
+    "svg_path_id": "C-MM"
+  },
+  {
+    "plate_code": "NA",
+    "name": "Namibya",
+    "slug": "namibya",
+    "svg_path_id": "C-NA"
+  },
+  {
+    "plate_code": "NR",
+    "name": "Nauru",
+    "slug": "nauru",
+    "svg_path_id": "C-NR"
+  },
+  {
+    "plate_code": "NP",
+    "name": "Nepal",
+    "slug": "nepal",
+    "svg_path_id": "C-NP"
+  },
+  {
+    "plate_code": "NE",
+    "name": "Nijer",
+    "slug": "nijer",
+    "svg_path_id": "C-NE"
+  },
+  {
+    "plate_code": "NG",
+    "name": "Nijerya",
+    "slug": "nijerya",
+    "svg_path_id": "C-NG"
+  },
+  {
+    "plate_code": "NI",
+    "name": "Nikaragua",
+    "slug": "nikaragua",
+    "svg_path_id": "C-NI"
+  },
+  {
+    "plate_code": "NO",
+    "name": "Norveç",
+    "slug": "norvec",
+    "svg_path_id": "C-NO"
+  },
+  {
+    "plate_code": "CF",
+    "name": "Orta Afrika Cumhuriyeti",
+    "slug": "orta-afrika-cumhuriyeti",
+    "svg_path_id": "C-CF"
+  },
+  {
+    "plate_code": "UZ",
+    "name": "Özbekistan",
+    "slug": "ozbekistan",
+    "svg_path_id": "C-UZ"
+  },
+  {
+    "plate_code": "PK",
+    "name": "Pakistan",
+    "slug": "pakistan",
+    "svg_path_id": "C-PK"
+  },
+  {
+    "plate_code": "PW",
+    "name": "Palau",
+    "slug": "palau",
+    "svg_path_id": "C-PW"
+  },
+  {
+    "plate_code": "PA",
+    "name": "Panama",
+    "slug": "panama",
+    "svg_path_id": "C-PA"
+  },
+  {
+    "plate_code": "PG",
+    "name": "Papua Yeni Gine",
+    "slug": "papua-yeni-gine",
+    "svg_path_id": "C-PG"
+  },
+  {
+    "plate_code": "PY",
+    "name": "Paraguay",
+    "slug": "paraguay",
+    "svg_path_id": "C-PY"
+  },
+  {
+    "plate_code": "PE",
+    "name": "Peru",
+    "slug": "peru",
+    "svg_path_id": "C-PE"
+  },
+  {
+    "plate_code": "PL",
+    "name": "Polonya",
+    "slug": "polonya",
+    "svg_path_id": "C-PL"
+  },
+  {
+    "plate_code": "PT",
+    "name": "Portekiz",
+    "slug": "portekiz",
+    "svg_path_id": "C-PT"
+  },
+  {
+    "plate_code": "RO",
+    "name": "Romanya",
+    "slug": "romanya",
+    "svg_path_id": "C-RO"
+  },
+  {
+    "plate_code": "RW",
+    "name": "Ruanda",
+    "slug": "ruanda",
+    "svg_path_id": "C-RW"
+  },
+  {
+    "plate_code": "RU",
+    "name": "Rusya",
+    "slug": "rusya",
+    "svg_path_id": "C-RU"
+  },
+  {
+    "plate_code": "KN",
+    "name": "Saint Kitts ve Nevis",
+    "slug": "saint-kitts-ve-nevis",
+    "svg_path_id": "C-KN"
+  },
+  {
+    "plate_code": "LC",
+    "name": "Saint Lucia",
+    "slug": "saint-lucia",
+    "svg_path_id": "C-LC"
+  },
+  {
+    "plate_code": "VC",
+    "name": "Saint Vincent ve Grenadinler",
+    "slug": "saint-vincent-ve-grenadinler",
+    "svg_path_id": "C-VC"
+  },
+  {
+    "plate_code": "WS",
+    "name": "Samoa",
+    "slug": "samoa",
+    "svg_path_id": "C-WS"
+  },
+  {
+    "plate_code": "SM",
+    "name": "San Marino",
+    "slug": "san-marino",
+    "svg_path_id": "C-SM"
+  },
+  {
+    "plate_code": "ST",
+    "name": "Sao Tome ve Principe",
+    "slug": "sao-tome-ve-principe",
+    "svg_path_id": "C-ST"
+  },
+  {
+    "plate_code": "SN",
+    "name": "Senegal",
+    "slug": "senegal",
+    "svg_path_id": "C-SN"
+  },
+  {
+    "plate_code": "SC",
+    "name": "Seyşeller",
+    "slug": "seyseller",
+    "svg_path_id": "C-SC"
+  },
+  {
+    "plate_code": "RS",
+    "name": "Sırbistan",
+    "slug": "sirbistan",
+    "svg_path_id": "C-RS"
+  },
+  {
+    "plate_code": "SL",
+    "name": "Sierra Leone",
+    "slug": "sierra-leone",
+    "svg_path_id": "C-SL"
+  },
+  {
+    "plate_code": "SG",
+    "name": "Singapur",
+    "slug": "singapur",
+    "svg_path_id": "C-SG"
+  },
+  {
+    "plate_code": "SK",
+    "name": "Slovakya",
+    "slug": "slovakya",
+    "svg_path_id": "C-SK"
+  },
+  {
+    "plate_code": "SI",
+    "name": "Slovenya",
+    "slug": "slovenya",
+    "svg_path_id": "C-SI"
+  },
+  {
+    "plate_code": "SB",
+    "name": "Solomon Adaları",
+    "slug": "solomon-adalari",
+    "svg_path_id": "C-SB"
+  },
+  {
+    "plate_code": "SO",
+    "name": "Somali",
+    "slug": "somali",
+    "svg_path_id": "C-SO"
+  },
+  {
+    "plate_code": "LK",
+    "name": "Sri Lanka",
+    "slug": "sri-lanka",
+    "svg_path_id": "C-LK"
+  },
+  {
+    "plate_code": "SD",
+    "name": "Sudan",
+    "slug": "sudan",
+    "svg_path_id": "C-SD"
+  },
+  {
+    "plate_code": "SR",
+    "name": "Surinam",
+    "slug": "surinam",
+    "svg_path_id": "C-SR"
+  },
+  {
+    "plate_code": "SY",
+    "name": "Suriye",
+    "slug": "suriye",
+    "svg_path_id": "C-SY"
+  },
+  {
+    "plate_code": "SA",
+    "name": "Suudi Arabistan",
+    "slug": "suudi-arabistan",
+    "svg_path_id": "C-SA"
+  },
+  {
+    "plate_code": "CL",
+    "name": "Şili",
+    "slug": "sili",
+    "svg_path_id": "C-CL"
+  },
+  {
+    "plate_code": "TJ",
+    "name": "Tacikistan",
+    "slug": "tacikistan",
+    "svg_path_id": "C-TJ"
+  },
+  {
+    "plate_code": "TZ",
+    "name": "Tanzanya",
+    "slug": "tanzanya",
+    "svg_path_id": "C-TZ"
+  },
+  {
+    "plate_code": "TH",
+    "name": "Tayland",
+    "slug": "tayland",
+    "svg_path_id": "C-TH"
+  },
+  {
+    "plate_code": "TW",
+    "name": "Tayvan",
+    "slug": "tayvan",
+    "svg_path_id": "C-TW"
+  },
+  {
+    "plate_code": "TG",
+    "name": "Togo",
+    "slug": "togo",
+    "svg_path_id": "C-TG"
+  },
+  {
+    "plate_code": "TO",
+    "name": "Tonga",
+    "slug": "tonga",
+    "svg_path_id": "C-TO"
+  },
+  {
+    "plate_code": "TT",
+    "name": "Trinidad ve Tobago",
+    "slug": "trinidad-ve-tobago",
+    "svg_path_id": "C-TT"
+  },
+  {
+    "plate_code": "TN",
+    "name": "Tunus",
+    "slug": "tunus",
+    "svg_path_id": "C-TN"
+  },
+  {
+    "plate_code": "TV",
+    "name": "Tuvalu",
+    "slug": "tuvalu",
+    "svg_path_id": "C-TV"
+  },
+  {
+    "plate_code": "TM",
+    "name": "Türkmenistan",
+    "slug": "turkmenistan",
+    "svg_path_id": "C-TM"
+  },
+  {
+    "plate_code": "UG",
+    "name": "Uganda",
+    "slug": "uganda",
+    "svg_path_id": "C-UG"
+  },
+  {
+    "plate_code": "UA",
+    "name": "Ukrayna",
+    "slug": "ukrayna",
+    "svg_path_id": "C-UA"
+  },
+  {
+    "plate_code": "OM",
+    "name": "Umman",
+    "slug": "umman",
+    "svg_path_id": "C-OM"
+  },
+  {
+    "plate_code": "UY",
+    "name": "Uruguay",
+    "slug": "uruguay",
+    "svg_path_id": "C-UY"
+  },
+  {
+    "plate_code": "JO",
+    "name": "Ürdün",
+    "slug": "urdun",
+    "svg_path_id": "C-JO"
+  },
+  {
+    "plate_code": "VU",
+    "name": "Vanuatu",
+    "slug": "vanuatu",
+    "svg_path_id": "C-VU"
+  },
+  {
+    "plate_code": "VA",
+    "name": "Vatikan",
+    "slug": "vatikan",
+    "svg_path_id": "C-VA"
+  },
+  {
+    "plate_code": "VE",
+    "name": "Venezuela",
+    "slug": "venezuela",
+    "svg_path_id": "C-VE"
+  },
+  {
+    "plate_code": "VN",
+    "name": "Vietnam",
+    "slug": "vietnam",
+    "svg_path_id": "C-VN"
+  },
+  {
+    "plate_code": "YE",
+    "name": "Yemen",
+    "slug": "yemen",
+    "svg_path_id": "C-YE"
+  },
+  {
+    "plate_code": "NZ",
+    "name": "Yeni Zelanda",
+    "slug": "yeni-zelanda",
+    "svg_path_id": "C-NZ"
+  },
+  {
+    "plate_code": "CV",
+    "name": "Yeşil Burun Adaları",
+    "slug": "yesil-burun-adalari",
+    "svg_path_id": "C-CV"
+  },
+  {
+    "plate_code": "GR",
+    "name": "Yunanistan",
+    "slug": "yunanistan",
+    "svg_path_id": "C-GR"
+  },
+  {
+    "plate_code": "ZM",
+    "name": "Zambiya",
+    "slug": "zambiya",
+    "svg_path_id": "C-ZM"
+  },
+  {
+    "plate_code": "ZW",
+    "name": "Zimbabve",
+    "slug": "zimbabve",
+    "svg_path_id": "C-ZW"
+  },
+  {
+    "plate_code": "TR",
+    "name": "Türkiye",
+    "slug": "turkiye",
+    "svg_path_id": "C-TR"
+  }
+]
