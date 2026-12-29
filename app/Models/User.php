@@ -110,7 +110,7 @@ class User extends Authenticatable
     /** @return list<string> */
     private static function reservedUsernames(): array
     {
-        return ['admin', 'yonetici', 'moderator', Str::lower(config('app.name'))];
+        return ['admin', 'yonetici', 'moderator', 'rotam81', 'rotaizi', Str::lower(config('app.name'))];
     }
 
     /** @return list<mixed> */

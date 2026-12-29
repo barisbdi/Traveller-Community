@@ -11,6 +11,7 @@ const regionFiles = import.meta.glob('../data/regions/*.json');
 
 const easeOut = (t) => 1 - (1 - t) ** 3;
 const easeInOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+const DRIFT = 0.0028; // derece/ms: bir tur yaklaşık iki dakika
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wrap = (degrees) => ((((degrees + 180) % 360) + 360) % 360) - 180;
 
@@ -28,6 +29,17 @@ function graticule() {
         lines.push(line);
     }
     return lines;
+}
+
+/** Kürenin arkasındaki yıldızlar; konumları alanın oranıdır, `depth` küre dönerken ne kadar kaydıklarıdır. */
+function createStars(count) {
+    return Array.from({ length: count }, () => {
+        const bright = Math.random() ** 4;
+        return {
+            x: Math.random(), y: Math.random(), depth: Math.random() < 0.3 ? 2 : 1, radius: 0.45 + bright * 1.1,
+            alpha: 0.3 + 0.35 * Math.random() + 0.35 * bright, color: ['#ffffff', '#cfdcff', '#ffe9cf'][Math.floor(Math.random() ** 2 * 3)],
+        };
+    });
 }
 
 /** CSS değişkenlerini canvas renklerine çevirir. */
@@ -75,6 +87,7 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
         .filter((points) => points.length > 4)
         .map((points) => createShape(points, [0.5, 0.15])) };
     const grid = graticule();
+    const sky = createStars(420);
     const regions = new Map(); // ülke kodu -> { list, labels, size }
     const regionRequests = new Map();
     let stars = new Set(); // adının yanında yıldız duran yerler
@@ -178,7 +191,7 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
     // ---- Durum ----
 
     const fills = new Map(); // işaretli yerlerin rengi
-    const view = { lon: homeLon, lat: homeLat, zoom: 1 };
+    const view = { lon: homeLon, lat: homeLat, zoom: 0 }; // ilk ölçümde kürenin tamamı alana sığar
     const pointers = new Map();
     const compact = matchMedia('(max-width: 47.99rem)');
     let colors = readColors(canvas);
@@ -192,14 +205,30 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
     let moved = false;
     let frame = 0;
     let lastReport = '';
+    let drift = null; // kendiliğinden dönüş: { last, pace }
+    let restUntil = Infinity; // bu ana kadar kendiliğinden dönmez
+    let mouse = null; // farenin küre üstündeki ekran konumu
+    let focused = false; // klavyeyle bir yerin üstünde duruluyor
 
     const projection = () => createProjection({ lon: view.lon, lat: view.lat, radius: layout.radius * view.zoom, x: layout.x, y: layout.y });
     const requestDraw = () => { frame ||= requestAnimationFrame(tick); };
 
+    /** Küre sayfanın bir bölümünde durur; ekran konumları tuvalin sol üst köşesine göre çevrilir. */
+    function local(x, y) {
+        const { left, top } = canvas.getBoundingClientRect();
+        return [x - left, y - top];
+    }
+
+    function stageBox() {
+        const { left, top, width, height } = stage.getBoundingClientRect();
+        const [x, y] = local(left, top);
+        return new DOMRect(x, y, width, height);
+    }
+
     function measure() {
-        const rect = stage.getBoundingClientRect();
-        const width = window.innerWidth;
-        const height = window.innerHeight;
+        const rect = stageBox();
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
         const density = Math.min(window.devicePixelRatio || 1, 2);
         if (width !== size.width || height !== size.height || density !== size.density) {
             size = { width, height, density };
@@ -207,8 +236,9 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
             canvas.height = Math.round(height * density);
         }
 
+        const whole = !motion && !selected && view.zoom <= layout.minZoom * 1.001; // tamamı görünüyorsa öyle kalır
         layout = createLayout(rect);
-        const target = motion ? view.zoom : wantedZoom ?? view.zoom;
+        const target = whole ? layout.minZoom : motion ? view.zoom : wantedZoom ?? view.zoom;
         view.zoom = clamp(target, layout.minZoom, MAX_ZOOM);
         // Dar alan yakınlığı zorla artırdıysa (ör. pencere açıkken telefon dönünce) alan açılınca geri alınır.
         if (!motion) wantedZoom = view.zoom === target ? null : target;
@@ -264,13 +294,32 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
         context.clearRect(0, 0, width, height);
         context.lineJoin = 'round';
 
+        if (reach > radius) {
+            // Yıldızlar küreyle birlikte, ondan yavaş döner.
+            const turned = view.lon / 360;
+            const count = Math.min(sky.length, Math.round((width * height) / 2400));
+            for (const star of sky.slice(0, count)) {
+                const left = (star.x - turned * star.depth + 4) % 1;
+                const top = (star.y + (view.lat / 400) * star.depth + 1) % 1;
+                context.globalAlpha = star.alpha;
+                context.fillStyle = star.color;
+                context.beginPath();
+                context.arc(left * width, top * height, star.radius, 0, Math.PI * 2);
+                context.fill();
+            }
+            context.globalAlpha = 1;
+        }
+
         if (shade > 0) {
-            const glow = context.createRadialGradient(x, y, radius * 0.96, x, y, radius * 1.16);
-            glow.addColorStop(0, `rgb(130 160 230 / ${0.5 * shade})`);
-            glow.addColorStop(1, 'rgb(130 160 230 / 0)');
+            // Atmosfer: kenarda parlak, dışa doğru sönen ışık
+            const glow = context.createRadialGradient(x, y, radius * 0.98, x, y, radius * 1.22);
+            glow.addColorStop(0, `rgb(150 190 255 / ${0.85 * shade})`);
+            glow.addColorStop(0.12, `rgb(110 155 255 / ${0.42 * shade})`);
+            glow.addColorStop(0.45, `rgb(80 120 230 / ${0.13 * shade})`);
+            glow.addColorStop(1, 'rgb(80 120 230 / 0)');
             context.fillStyle = glow;
             context.beginPath();
-            context.arc(x, y, radius * 1.16, 0, Math.PI * 2);
+            context.arc(x, y, radius * 1.22, 0, Math.PI * 2);
             context.fill();
         }
 
@@ -540,6 +589,7 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
         const state = {
             away: Math.abs(view.zoom - 1) > 0.01 || Math.abs(wrap(view.lon - homeLon)) > 0.3 || Math.abs(view.lat - homeLat) > 0.3,
             farthest: view.zoom <= layout.minZoom * 1.001,
+            near: Math.log(view.zoom / layout.minZoom) / Math.log(1 / layout.minZoom) > 0.5,
         };
         const key = JSON.stringify(state);
         if (key === lastReport) return;
@@ -547,8 +597,29 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
         onView(state);
     }
 
+    /** Dokunulan küre bir süre yerinde kalır. */
+    function rest(duration = 2500) {
+        restUntil = performance.now() + duration;
+        drift = null;
+    }
+
+    /** Kürenin tamamı görünürken ve kimse onunla ilgilenmiyorken yavaşça döner. */
+    function canDrift(now) {
+        return now >= restUntil && !motion && !selected && !focused && !pointers.size && !document.hidden
+            && view.zoom <= layout.minZoom * 1.001 && canvas.getBoundingClientRect().bottom > 80
+            && !reducedMotion() && !document.querySelector('dialog[open]');
+    }
+
     function tick(now) {
         frame = 0;
+        if (drift && canDrift(now)) {
+            const elapsed = now - drift.last;
+            if (elapsed < 28) return requestDraw(); // saniyede 30 kare yeter, pili yormaz
+            drift.pace = Math.min(1, drift.pace + elapsed / 2000); // yumuşak kalkış
+            view.lon = wrap(view.lon - DRIFT * drift.pace * Math.min(elapsed, 100));
+            drift.last = now;
+            requestDraw();
+        } else if (drift) rest();
         if (motion) {
             motion.startedAt ??= now;
             const current = motion;
@@ -590,7 +661,8 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
                 const t = clamp(elapsed / duration);
                 const eased = easeInOut(t);
                 apply(eased);
-                view.zoom = clamp(from.zoom * (zoomTo / from.zoom) ** eased * Math.exp(-lift * Math.sin(Math.PI * eased)), layout.minZoom, MAX_ZOOM);
+                const end = clamp(target.zoom ?? from.zoom, layout.minZoom, MAX_ZOOM); // kart kapanınca alan değişmiş olabilir
+                view.zoom = clamp(from.zoom * (end / from.zoom) ** eased * Math.exp(-lift * Math.sin(Math.PI * eased)), layout.minZoom, MAX_ZOOM);
                 return t < 1;
             },
         };
@@ -683,11 +755,13 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
         onHover(plate, x, y);
     }
 
+    // Düz tekerlek sayfayı kaydırır; Ctrl ile veya dokunmatik yüzeyde iki parmakla küre yakınlaşır.
     canvas.addEventListener('wheel', (event) => {
+        if (!event.ctrlKey && !event.metaKey) return;
         event.preventDefault();
         motion = null;
         const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
-        zoomAt(event.clientX, event.clientY, Math.exp(-delta * 0.0022));
+        zoomAt(...local(event.clientX, event.clientY), Math.exp(-delta * (Math.abs(delta) < 40 ? 0.01 : 0.0022)));
     }, { passive: false });
 
     canvas.addEventListener('pointerdown', (event) => {
@@ -726,7 +800,7 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
         if (hovered) hover(null);
         canvas.style.cursor = 'grabbing';
         turn(after.x - before.x, after.y - before.y);
-        if (pointers.size > 1) zoomAt(after.x, after.y, after.distance / before.distance);
+        if (pointers.size > 1) zoomAt(...local(after.x, after.y), after.distance / before.distance);
         requestDraw();
     });
 
@@ -734,6 +808,7 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
         const pointer = pointers.get(event.pointerId);
         if (!pointer) return;
         pointers.delete(event.pointerId);
+        rest();
         if (pointers.size) return;
         canvas.style.cursor = '';
         const resting = event.timeStamp - pointer.time > 80; // parmak durup öyle kalktı
@@ -743,7 +818,7 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
             if (!resting) spin(clamp(pointer.vx, -1.2, 1.2), clamp(pointer.vy, -1.2, 1.2) * 0.6);
             return;
         }
-        const plate = event.target === canvas ? placeAt(event.clientX, event.clientY, event.pointerType === 'mouse' ? 0 : 7) : null;
+        const plate = event.target === canvas ? placeAt(...local(event.clientX, event.clientY), event.pointerType === 'mouse' ? 0 : 7) : null;
         pick = { plate };
     };
     // Seçim "click" ile yapılır: panel daha parmak kalkarken açılırsa aynı dokunuş paneli kapatır.
@@ -757,13 +832,30 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
     window.addEventListener('pointercancel', release);
 
     canvas.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'mouse' && !pointers.size) hover(placeAt(event.clientX, event.clientY), event.clientX, event.clientY);
+        if (event.pointerType !== 'mouse' || pointers.size) return;
+        mouse = [event.clientX, event.clientY];
+        hover(placeAt(...local(...mouse)), ...mouse);
     });
-    canvas.addEventListener('pointerleave', () => hover(null));
+    canvas.addEventListener('pointerleave', () => {
+        mouse = null;
+        hover(null);
+    });
 
     // ---- Yaşam döngüsü ----
 
-    new ResizeObserver(measure).observe(stage);
+    setInterval(() => {
+        const now = performance.now();
+        if (motion || selected) rest();
+        if (drift || !canDrift(now)) return;
+        drift = { last: now, pace: 0 };
+        requestDraw();
+    }, 400);
+    // Küre duran farenin altından geçerken yazan ad da değişir.
+    setInterval(() => { if (drift && mouse) hover(placeAt(...local(...mouse)), ...mouse); }, 150);
+
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(stage);
+    sizes.observe(canvas);
     window.addEventListener('resize', measure);
     new MutationObserver(() => {
         colors = readColors(canvas);
@@ -777,12 +869,15 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
         requestDraw();
     });
     measure();
+    rest();
 
     return {
         zoomBy(factor) {
             fly({ lon: view.lon, lat: view.lat, zoom: (motion?.zoomTo ?? view.zoom) * factor }, 350); // art arda basışlar birikir
         },
         home: flyHome,
+        /** Kürenin tamamı görünene kadar uzaklaşır; bakılan taraf önde kalır. */
+        overview: () => fly({ lon: view.lon, lat: homeLat, zoom: 0 }),
         paint(plate, color) {
             if (color) fills.set(plate, color);
             else fills.delete(plate);
@@ -799,15 +894,10 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
             requestDraw();
         },
 
-        /** Yeri ekrana getirir. Rahat görünüyorsa olduğu gibi bırakır. */
+        /** Ülkeye her zaman yakınlaşır; il ve bölge rahat görünüyorsa olduğu gibi bırakır. */
         async reveal(plate) {
             if (plate === 'TR') {
-                // Uzaktan görünüyorsa yerinde kalır; bütün olarak işaretlenip boyandığı görülür.
-                const { label: [lon, lat] } = turkey;
-                const [x, y, depth] = projection().project(toVector(lon, lat));
-                const rect = stage.getBoundingClientRect();
-                const seen = depth > 0.3 && x > rect.left && x < rect.right && y > rect.top && y < rect.bottom;
-                if (!seen || view.zoom >= provinceZoom()) flyHome();
+                flyHome();
                 return;
             }
 
@@ -820,7 +910,7 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
 
             const { province, region, shapes, label: [lon, lat] } = places.get(plate);
             const [x, y, depth] = projection().project(toVector(lon, lat));
-            const rect = stage.getBoundingClientRect();
+            const rect = stageBox();
             const inside = depth > 0 && x > rect.left && x < rect.right && y > rect.top && y < rect.bottom;
             const set = regions.get(region ?? code);
             if (region && inside && regionDetail(set) >= 0.5) return;
@@ -833,9 +923,8 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
             const largest = shapes.reduce((best, shape) => (shape.radius > (best?.radius ?? 0) ? shape : best), null);
             const extent = Math.max(largest?.radius ?? 0, 0.02);
             const room = Math.min(stage.clientWidth, stage.clientHeight) / 2;
-            const share = (extent * layout.radius * view.zoom) / room;
-            // Çok küçük veya ekrana sığmayacak kadar büyük duruyorsa uygun yakınlığa gelir.
-            let zoom = share < 0.12 || share > 1.1 ? (0.5 * room) / (extent * layout.radius) : view.zoom;
+            const fitted = (0.6 * room) / (extent * layout.radius); // çevresi de görünecek kadar yakın
+            let zoom = region ? Math.max(view.zoom, fitted) : fitted;
             if (set && (region || fills.has(plate))) {
                 // Bölgeler seçilebilecek kadar yaklaş, ama ülke ekrandan taşmasın.
                 const readable = REGION_SIZE[1] / (set.size * layout.radius);
@@ -889,21 +978,24 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
         /** Klavyeyle gezinirken yeri vurgular; ekrandaki konumunu döndürür. */
         highlight(plate) {
             hovered = plate;
+            focused = !!plate;
             requestDraw();
-            return places.has(plate) ? projection().project(toVector(...places.get(plate).label)) : null;
+            if (!places.has(plate)) return null;
+            const [x, y] = projection().project(toVector(...places.get(plate).label));
+            const { left, top } = canvas.getBoundingClientRect();
+            return [x + left, y + top];
         },
 
-        /** Açılış: küre dönerek gelir ve Türkiye'ye yaklaşır. Dokunmak veya tuşa basmak atlar. */
+        /** Açılış: küre dönerek gelir, tamamı görünürken Türkiye önde durur. Dokunmak veya tuşa basmak atlar. */
         intro(onDone) {
-            const SPIN = 2400;
-            const ZOOM_START = 1700;
-            const DURATION = 3900;
+            const DURATION = 2800;
             const controller = new AbortController();
             const finish = () => {
                 controller.abort();
                 if (motion?.type === 'intro') motion = null;
-                Object.assign(view, { lon: homeLon, lat: homeLat, zoom: 1 });
+                Object.assign(view, { lon: homeLon, lat: homeLat, zoom: layout.minZoom });
                 opacity = 1;
+                rest(1200);
                 requestDraw();
                 onDone();
             };
@@ -913,10 +1005,10 @@ export async function createGlobe(canvas, stage, { names, onTap, onHover, onView
                 type: 'intro',
                 step(elapsed) {
                     opacity = easeOut(clamp(elapsed / 600));
-                    const turned = 1 - easeOut(clamp(elapsed / SPIN));
+                    const turned = 1 - easeOut(clamp(elapsed / DURATION));
                     view.lon = wrap(homeLon - 230 * turned);
                     view.lat = homeLat - 24 * turned;
-                    view.zoom = layout.minZoom ** (1 - easeInOut(clamp((elapsed - ZOOM_START) / (DURATION - ZOOM_START))));
+                    view.zoom = layout.minZoom * (1 - 0.25 * turned);
                     return elapsed < DURATION;
                 },
                 done: finish,

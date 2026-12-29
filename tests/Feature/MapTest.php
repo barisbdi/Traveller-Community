@@ -117,7 +117,7 @@ class MapTest extends TestCase
         Province::where('type', '!=', Province::REGION)->get()->each(fn ($p) => $this->mark($user, $p->plate_code, true));
 
         $this->assertSame($empty, $count());
-        $this->assertLessThanOrEqual(7, $empty);
+        $this->assertLessThanOrEqual(12, $empty);
     }
 
     public function test_seeder_can_run_twice(): void

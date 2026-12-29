@@ -1,5 +1,5 @@
 <aside class="drawer" x-ref="drawer" :class="{ 'is-open': active }" :inert="!active" aria-labelledby="drawer-title" tabindex="-1">
-    <header class="drawer-head sheet-head" @pointerdown="dragSheet($event, $refs.drawer, () => close())">
+    <header class="drawer-head sheet-head" @pointerdown="dragSheet($event, $refs.drawer, () => closeAndZoomOut())">
         <span class="plate" x-text="countryOf(shown) ?? shown"></span>
         <div class="min-w-0 flex-1">
             <h2 id="drawer-title" class="truncate text-xl font-semibold md:text-2xl" x-text="names[shown]"></h2>
@@ -8,7 +8,7 @@
         </div>
         <button type="button" class="icon-btn star-btn" :aria-pressed="current.is_starred" @click="togglePlaceStar(shown)" :aria-label="`${names[shown]} yıldızı`" :title="current.is_starred ? 'Yıldızı kaldır' : 'Yıldızla'"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z" /></svg></button>
         <button type="button" class="icon-btn share-btn" x-show="current.is_visited" @click="sharePlace(shown)" :aria-label="`${names[shown]} için resim paylaş`" title="Paylaş"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 13v6.5h14V13" /></svg></button>
-        <button type="button" class="icon-btn" @click="close($event.detail === 0)" aria-label="Paneli kapat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        <button type="button" class="icon-btn" @click="closeAndZoomOut($event.detail === 0)" aria-label="Paneli kapat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
     </header>
 
     <div class="drawer-scroll" x-ref="drawerScroll">

@@ -4,16 +4,26 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\MemoryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProvinceController;
 use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\TurkeyController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', MapController::class)->name('map');
 Route::get('/@{member:username}', MapController::class)->name('profiles.page');
+Route::get('/turkiye', [TurkeyController::class, 'index'])->name('turkey');
+Route::get('/turkiye/{slug}', [TurkeyController::class, 'city'])->name('turkey.city');
+Route::view('/hakkimizda', 'about')->name('about');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('blog.show');
+Route::get('/iletisim', [ContactController::class, 'create'])->name('contact');
+Route::post('/iletisim', [ContactController::class, 'store'])->middleware('throttle:5,1,iletisim')->name('contact.store');
 Route::view('/gizlilik', 'privacy')->name('privacy');
 Route::get('/profil-foto/{name}', [ProfileController::class, 'photo'])->where('name', '[A-Za-z0-9]{40}\.jpg')->name('profiles.photo');
 
@@ -71,6 +81,8 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('can:admin')->group(function () {
+        Route::get('/yonetim/mesajlar', [ContactController::class, 'index'])->name('messages.index');
+        Route::delete('/yonetim/mesajlar/{message}', [ContactController::class, 'destroy'])->name('messages.destroy');
         Route::get('/yonetim/tavsiyeler', [ReviewController::class, 'index'])->name('reviews.index');
         Route::patch('/yonetim/tavsiyeler/{recommendation}', [ReviewController::class, 'update'])->name('reviews.update');
         Route::delete('/yonetim/profiller/{user:username}/{part}', [ProfileController::class, 'remove'])->whereIn('part', ['foto', 'biyografi', 'baglantilar'])->name('profiles.remove');

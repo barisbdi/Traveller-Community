@@ -1,6 +1,7 @@
-# Rotam81
+# Rotaİzi
 
-Gezdiğin illeri Türkiye haritasında boyadığın, her ile not eklediğin kişisel gezi haritası.
+Türkiye'yi ve dünyayı gezenlerin harita üzerinde buluştuğu gezgin sitesi: ana sayfada etkileşimli dünya, gezgin tavsiyeleri,
+`/turkiye` altında 81 ilin sayfası (tek kalıp, `TurkeyController`), Hakkımızda, Blog ve İletişim sayfaları. Topluluk alanı henüz yok.
 
 Laravel 13, MySQL/MariaDB, Blade, Tailwind CSS 4, Alpine.js.
 
@@ -131,6 +132,8 @@ tests/Feature/                   Map, Auth, PasswordReset, Account, Province, Me
 - **Örnekler:** `php artisan rotam:ornekler` denemek için örnek üye ve tavsiye ekler, `--kaldir` siler.
   Gerçek yorum olmadıkları için **siteyi yayına açmadan önce sil**; `APP_ENV=production` iken eklenmez.
 - **Yönetici:** `php artisan rotam:admin e-posta` yetki verir, `--kaldir` geri alır. Onay ekranı hesap menüsündedir.
+- **Blog:** Her yazı `resources/blog/` içinde bir Markdown dosyasıdır; dosya adı `yıl-ay-gün-adres.md`, ilk satırları `title:` ve `summary:`, boş satırdan sonra metin.
+- **İletişim:** Formdan gelenler `contact_messages` tablosuna yazılır, e-posta gönderilmez. Yönetici hesap menüsündeki "Gelen mesajlar"dan okur ve siler.
 - **Arama:** Tarayıcıda yapılır, Türkçe harf fark etmez. Aramadan açılan bölge işaretlenince ülkesi de işaretlenir.
 - **Geri tuşu:** Her açık pencere geçmişe bir adım ekler; geri tuşu en üsttekini kapatır, hepsi kapalıysa siteden çıkar.
 - **Şifre yenileme:** Bağlantı 60 dakika geçerli ve tek kullanımlıktır. Adres kayıtlı olmasa da aynı yanıt verilir.

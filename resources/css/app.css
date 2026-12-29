@@ -3,42 +3,62 @@
 @source '../views';
 
 @theme {
-    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
     --color-muted: var(--muted);
     --color-line: var(--line);
 }
 
-/* FlexHive renkleri. Açık tema: lacivert ve beyaz. Koyu tema: gece mavisi ve altın. Altın haritada kullanılmaz. */
+/* Açık tema gökyüzü mavisi zemin, beyaz kartlar, mavi-lila geçişler ve lacivert; koyu tema gece mavisi ve altın. Haritada deniz mavi kalır. */
 :root {
     color-scheme: light;
-    --sea: #d4d9ec;
-    --land: #fdfcff;
-    --land-hover: #e3e8fb;
+    --page: #e6ebfa;
+    --sea: #dce3f4;
+    --land: #ffffff;
+    --land-hover: #dcd8ff;
     --border-map: #6b7388;
-    --globe-ocean: #4666a6;
-    --globe-land: #dfe4f3;
+    --globe-ocean: #3a5998;
+    --globe-land: #e6eaf6;
     --globe-territory: #d0d7ea;
     --globe-gap: #b3bace;
-    --surface: #faf9ff;
-    --ink: #161b29;
-    --muted: #566079;
-    --line: #d3d9e6;
-    --accent: #1b407f;
-    --button: #161b29;
-    --on-accent: #ffffff;
+    --surface: #ffffff;
+    --ink: #10162e;
+    --muted: #4b5068;
+    --line: #cbd2ec;
+    --accent: #433b9e;
+    --tag: linear-gradient(100deg, #cfe3ff, #dcd6ff);
+    --button: linear-gradient(100deg, #a9cfff, #c3b8ff);
+    --button-line: #aebcf5;
+    --on-accent: #10162e;
+    --join: #e3e0ff;
+    --shine: #a9cfff, #f1efff 28%, #b9aeff 52%, #d9e8ff 78%, #a9cfff;
     --danger: #b3261e;
     --shadow: 0 8px 30px rgb(22 27 41 / 0.16);
-    --drawer-w: 26rem;
-    --drawer-h: 0px;
+    --shadow-sm: 0 1px 3px rgb(22 27 41 / 0.1);
+    /* Kartların ve sayfa altının zemini: açık temada gökyüzü, koyu temada uzay */
+    --sky:
+        radial-gradient(60% 120% at 88% 0%, #dcd8ff, transparent 70%),
+        radial-gradient(55% 110% at 6% 100%, #d3e6ff, transparent 70%),
+        linear-gradient(#ffffff, #fbfcff);
+    --brand: linear-gradient(135deg, #a9cfff, #b9aeff);
+    --header-h: 4rem;
+    --card-w: 20rem;
+    --drawer-h: 0px; /* panelin kürenin üstüne gelen kısmı */
 }
 
 :root[data-theme='dark'] {
     color-scheme: dark;
+    --sky:
+        radial-gradient(60% 120% at 88% 0%, rgb(94 72 170 / 0.38), transparent 70%),
+        radial-gradient(55% 110% at 6% 100%, rgb(28 98 160 / 0.36), transparent 70%),
+        linear-gradient(#111c3d, #0a1026);
+    --brand: linear-gradient(135deg, #ffe9a8, #f0b445 60%);
+    --page: #0d1320;
+    --tag: #2b3a5c;
     --sea: #0d1320;
     --land: #2a3142;
     --land-hover: #3a4358;
     --border-map: #0d1320;
-    --globe-ocean: #14203a;
+    --globe-ocean: #21407c;
     --globe-land: #222a3b;
     --globe-territory: #1b2231;
     --globe-gap: #20283a;
@@ -48,19 +68,25 @@
     --line: #2f3543;
     --accent: #f2c35b;
     --button: #f2c35b;
+    --button-line: #f2c35b;
+    --join: #ffe9a8;
+    --shine: #f0b445, #ffe9a8 28%, #f0b445 52%, #d9def0 78%, #f0b445;
     --on-accent: #402d00;
     --danger: #ff8f84;
     --shadow: 0 8px 30px rgb(0 0 0 / 0.45);
 }
 
 @layer base {
-    html,
-    body {
-        height: 100dvh;
-        overflow: hidden;
-        overscroll-behavior: none;
-        background: var(--sea);
+    html {
+        scroll-padding-top: calc(var(--header-h) + 1.75rem);
+        scrollbar-gutter: stable;
+        background: var(--page);
         color: var(--ink);
+    }
+
+    /* Pencere açıkken arkadaki sayfa kaymasın */
+    html:has(dialog[open]) {
+        overflow: hidden;
     }
 
     button,
@@ -85,19 +111,108 @@
 
 @layer components {
     /* ---- Harita ---- */
-    .map-stage {
-        position: fixed;
-        inset: 4.5rem 1rem 1rem;
-        transition: inset 0.3s ease;
+    .globe-section {
+        position: relative;
+        background: #070b1c;
+    }
+
+    /* Telefonda altında sloganın iki satırı görünür; küreye dokunan parmak yine de sayfayı oradan kaydırabilir. */
+    .hero {
+        --edge: max(1rem, calc((100% - 80rem) / 2 + 1.5rem));
+
+        position: relative;
+        height: max(20rem, calc(100svh - var(--header-h) - 9.5rem));
+        overflow: clip;
+        /* Uzay: kürenin arkasında her iki temada da koyu */
+        background:
+            radial-gradient(60% 80% at 85% 10%, rgb(94 72 170 / 0.38), transparent 70%),
+            radial-gradient(55% 75% at 8% 95%, rgb(28 98 160 / 0.36), transparent 70%),
+            radial-gradient(circle at 42% 50%, #17264f, #070b1c 72%);
+    }
+
+    /* Göz kırpan parlak yıldızlar; diğerlerini globe.js çizer. */
+    .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 8% 22%, #fff 0 1px, rgb(170 200 255 / 0.35) 2px, transparent 5px),
+            radial-gradient(circle at 31% 9%, #fff 0 1px, rgb(170 200 255 / 0.35) 2px, transparent 5px),
+            radial-gradient(circle at 66% 14%, #fff 0 1.25px, rgb(255 226 180 / 0.35) 2.25px, transparent 6px),
+            radial-gradient(circle at 92% 68%, #fff 0 1px, rgb(170 200 255 / 0.35) 2px, transparent 5px),
+            radial-gradient(circle at 14% 81%, #fff 0 1.25px, rgb(170 200 255 / 0.35) 2.25px, transparent 6px);
+        pointer-events: none;
+        animation: twinkle 4.5s ease-in-out infinite alternate;
+    }
+
+    /* Kürenin arkasından arada bir geçen kayan yıldızlar; süreleri farklı olduğu için düzensiz görünür. */
+    .meteor {
+        --turn: 24deg;
+
+        position: absolute;
+        top: 6%;
+        left: 4%;
+        width: 8rem;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(to right, transparent, rgb(190 215 255 / 0.7) 80%, #fff);
+        opacity: 0;
+        pointer-events: none;
+        animation: meteor 13s linear 4s infinite;
+    }
+
+    .meteor:nth-of-type(2) {
+        --turn: 32deg;
+
+        top: -4%;
+        left: 52%;
+        animation-duration: 19s;
+        animation-delay: 9s;
+    }
+
+    .meteor:nth-of-type(3) {
+        --turn: 156deg;
+
+        top: 12%;
+        left: 78%;
+        width: 6rem;
+        animation-duration: 29s;
+        animation-delay: 16s;
+    }
+
+    @keyframes meteor {
+        0% {
+            opacity: 0;
+            transform: rotate(var(--turn)) translateX(0);
+        }
+
+        1.5% {
+            opacity: 1;
+        }
+
+        8%,
+        100% {
+            opacity: 0;
+            transform: rotate(var(--turn)) translateX(min(45rem, 90vw));
+        }
+    }
+
+    @keyframes twinkle {
+        from {
+            opacity: 0.15;
+        }
     }
 
     .map-stage {
+        position: absolute;
+        inset: 4.5rem 1rem 1rem;
+        transition: inset 0.3s ease;
         pointer-events: none;
     }
 
     /* Dünya küresi (globe.js) */
     .globe {
-        position: fixed;
+        position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
@@ -118,32 +233,31 @@
     /* Açılış sırasında yalnızca küre görünür. */
     .hud,
     .notice,
-    .info-btn,
+    .side,
     .zoom {
         transition: opacity 0.5s ease;
     }
 
     [data-intro] .hud,
     [data-intro] .notice,
-    [data-intro] .info-btn,
+    [data-intro] .side,
     [data-intro] .zoom {
         opacity: 0;
     }
 
-    [data-intro] body {
+    [data-intro] .globe-section {
         pointer-events: none;
     }
 
     /* ---- HUD ---- */
     .hud {
-        position: fixed;
-        inset: 0 0 auto;
-        z-index: 20;
+        position: absolute;
+        inset: 0.75rem var(--edge) auto;
+        z-index: 10;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        padding: max(0.75rem, env(safe-area-inset-top)) 1rem 0;
         pointer-events: none;
     }
 
@@ -182,9 +296,10 @@
         margin-left: 0.25rem;
     }
 
-    .hud-actions {
-        display: flex;
-        gap: 0.5rem;
+    @media (min-width: 48rem) {
+        .hud {
+            top: 1rem;
+        }
     }
 
     .menu {
@@ -196,6 +311,27 @@
         border-radius: 0.75rem;
         background: var(--surface);
         box-shadow: var(--shadow);
+    }
+
+    /* Telefonda hesap menüsü düğmeye değil üst menüye hizalanır, yoksa soldan taşar. */
+    @media (max-width: 47.99rem) {
+        #user-menu {
+            right: 0.75rem;
+        }
+    }
+
+    /* Dar telefonda üst menü tek satıra sığsın */
+    @media (max-width: 24rem) {
+        .site-bar > div > div > .btn-join {
+            padding-inline: 0.625rem;
+            font-size: 0.875rem;
+        }
+    }
+
+    @media (max-width: 22.4rem) {
+        .site-bar .brand-mark {
+            display: none;
+        }
     }
 
     .menu-row {
@@ -214,13 +350,12 @@
     }
 
     .zoom {
-        position: fixed;
+        position: absolute;
         z-index: 10;
-        right: 1rem;
-        bottom: max(1rem, env(safe-area-inset-bottom));
+        left: 1rem;
+        bottom: 1rem;
         display: grid;
         gap: 0.5rem;
-        transition: right 0.3s ease, bottom 0.3s ease, opacity 0.5s ease;
     }
 
     .zoom-group {
@@ -262,7 +397,7 @@
         position: fixed;
         z-index: 50;
         left: 50%;
-        top: calc(max(0.75rem, env(safe-area-inset-top)) + 3.5rem); /* panelin içeriğini örtmesin */
+        top: calc(var(--header-h) + 0.75rem); /* panelin içeriğini örtmesin */
         width: max-content;
         max-width: calc(100vw - 2rem);
         padding: 0.625rem 1rem;
@@ -312,6 +447,23 @@
     .btn-quiet {
         background: var(--surface);
         box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .btn-join {
+        background: #17264f; /* uzayın laciverti */
+        color: var(--join);
+        white-space: nowrap;
+    }
+
+    .theme-btn {
+        flex: none;
+        width: 2.75rem;
+        padding: 0;
+    }
+
+    [data-theme='dark'] .theme-moon,
+    :root:not([data-theme='dark']) .theme-sun {
+        display: none;
     }
 
     .btn-danger {
@@ -387,38 +539,6 @@
         border-color: var(--danger);
     }
 
-    .switch {
-        appearance: none;
-        position: relative;
-        flex: none;
-        width: 2.75rem;
-        height: 1.625rem;
-        border-radius: 1rem;
-        background: color-mix(in srgb, var(--muted) 65%, transparent);
-        cursor: pointer;
-        transition: background 0.15s;
-    }
-
-    .switch::before {
-        content: '';
-        position: absolute;
-        inset: 0.1875rem auto auto 0.1875rem;
-        width: 1.25rem;
-        height: 1.25rem;
-        border-radius: 50%;
-        background: #fff;
-        transition: translate 0.15s;
-    }
-
-    .switch:checked {
-        background: var(--accent);
-    }
-
-    .switch:checked::before {
-        translate: 1.125rem 0;
-        background: var(--on-accent);
-    }
-
     .swatches {
         display: grid;
         grid-template-columns: repeat(9, minmax(0, 2.25rem));
@@ -467,7 +587,7 @@
         position: fixed;
         z-index: 25;
         inset: auto 0 0;
-        max-height: 72dvh;
+        max-height: max(20rem, calc(100dvh - var(--header-h) - 15.5rem)); /* üstünde küre görünür kalır */
         display: flex;
         flex-direction: column;
         overflow: hidden;
@@ -869,16 +989,29 @@
     }
 
     @media (min-width: 48rem) {
+        /* Sağda yer kartı veya yer paneli durur */
         .map-stage {
-            inset: 4.5rem 2rem 2rem;
+            inset: 1.5rem calc(var(--edge) + var(--card-w) + 1.5rem) 1.5rem var(--edge);
         }
 
         .drawer {
-            inset: 0 0 0 auto;
-            width: var(--drawer-w);
-            max-height: none;
-            border-radius: 0;
-            translate: 105% 0;
+            position: absolute;
+            z-index: 15;
+            inset: 1.25rem var(--edge) 1.25rem auto; /* dikey ortalı */
+            width: var(--card-w);
+            height: fit-content;
+            max-height: calc(100% - 2.5rem);
+            margin-block: auto;
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            translate: 1.5rem 0;
+            opacity: 0;
+            transition: translate 0.24s var(--ease-sheet), opacity 0.2s, visibility 0s 0.24s;
+        }
+
+        .drawer.is-open {
+            opacity: 1;
+            transition: translate 0.24s var(--ease-sheet), opacity 0.2s;
         }
 
         .sheet-head {
@@ -894,32 +1027,35 @@
         }
 
         .drawer-open .map-stage {
-            right: calc(var(--drawer-w) + 1.5rem);
-            bottom: 2rem;
-        }
-
-        .drawer-open .hud {
-            right: var(--drawer-w);
-        }
-
-        .drawer-open .zoom {
-            right: calc(var(--drawer-w) + 1rem);
-            bottom: 1rem;
+            bottom: 1.5rem;
         }
     }
 
-    .user-icon {
-        display: none;
+    /* Telefonda ada yer kalmaz: düğme yalnızca profil resmidir. */
+    .user-btn {
+        position: relative;
     }
 
-    /* Dar telefonda ada yer kalmaz, yerine simge görünür. */
-    @media (max-width: 22.49rem) {
-        .user-icon {
-            display: block;
+    @media (max-width: 39.99rem) {
+        .user-btn {
+            width: 2.75rem;
+            padding: 0;
         }
 
-        .user-name {
+        .user-btn .user-name,
+        .user-btn > .icon {
             display: none;
+        }
+
+        .user-btn .avatar {
+            width: 2.125rem;
+            height: 2.125rem;
+        }
+
+        .user-btn .badge-dot {
+            position: absolute;
+            top: 0.125rem;
+            right: 0.125rem;
         }
     }
 
@@ -1068,14 +1204,15 @@
         }
 
         .memory-list {
-            inset: 4.25rem 1rem auto auto;
+            position: absolute;
+            inset: 4.5rem auto auto var(--edge);
             width: 23rem;
-            max-height: min(34rem, calc(100dvh - 5.25rem));
+            max-height: min(34rem, calc(100% - 5.5rem));
             border-radius: 1rem;
             translate: 0 -0.5rem;
             scale: 0.96;
             opacity: 0;
-            transform-origin: top right;
+            transform-origin: top left;
             background: color-mix(in srgb, var(--surface) 86%, transparent);
             transition-duration: 0.3s, 0.2s, 0.3s, 0s;
             transition-delay: 0s, 0s, 0s, 0.3s;
@@ -1087,41 +1224,18 @@
             transition-delay: 0s;
         }
 
-        .drawer-open .memory-list {
-            right: calc(var(--drawer-w) + 1rem);
-        }
-
         .memory-list-head {
             padding-top: 1rem;
         }
     }
 
     /* ---- Bilgi kartı ---- */
-    .info-btn {
-        position: fixed;
-        z-index: 10;
-        left: 1rem;
-        bottom: max(1rem, env(safe-area-inset-bottom));
-        display: grid;
-        place-items: center;
-        width: 2.75rem;
-        height: 2.75rem;
-        border-radius: 0.625rem;
-        background: var(--surface);
-        box-shadow: var(--shadow);
-    }
-
-    .info-btn[aria-expanded='true'] {
-        background: var(--accent);
-        color: var(--on-accent);
-    }
-
     .notice {
-        position: fixed;
+        position: absolute;
         z-index: 10;
-        left: 1rem;
-        right: 4.75rem; /* yakınlaştırma düğmelerine yer kalır */
-        bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.25rem); /* bilgi düğmesinin üstü */
+        left: 4.75rem; /* yakınlaştırma düğmelerinin yanı */
+        right: 1rem;
+        bottom: 1rem;
         max-width: 22rem;
         padding: 0.75rem 1rem 0.25rem;
         border-radius: 0.75rem;
@@ -1131,16 +1245,428 @@
         line-height: 1.4;
     }
 
-    /* Yan çevrilmiş telefonda kart düğmenin yanında durur, haritayı daha az örter. */
-    @media (max-height: 26rem) {
-        .notice {
-            left: 4.25rem;
-            bottom: max(1rem, env(safe-area-inset-bottom));
+    .notice .link {
+        min-height: 2.75rem;
+    }
+
+    /* ---- Site iskeleti ---- */
+    .site-wide {
+        width: 100%;
+        max-width: 80rem;
+        margin-inline: auto;
+        padding-inline: 1rem;
+    }
+
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 22; /* telefonda açılan alt panellerin altında */
+        height: var(--header-h);
+        pointer-events: none;
+    }
+
+    .site-bar {
+        height: 100%;
+        max-width: 100%;
+        margin-inline: auto;
+        border: 1px solid transparent;
+        border-bottom-color: var(--line);
+        background: var(--surface);
+        pointer-events: auto;
+        transition: max-width 0.35s ease, translate 0.35s ease, border-radius 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .is-floating .site-bar {
+        max-width: min(84rem, 100% - 1.5rem);
+        translate: 0 0.625rem;
+        border-color: color-mix(in srgb, var(--line) 55%, transparent);
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--surface) 82%, transparent);
+        -webkit-backdrop-filter: blur(18px) saturate(1.5);
+        backdrop-filter: blur(18px) saturate(1.5);
+        box-shadow: 0 10px 30px rgb(12 18 40 / 0.14);
+    }
+
+    .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 0.625rem;
+        background: var(--brand);
+        color: var(--on-accent);
+    }
+
+    .site-nav {
+        display: none;
+        gap: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .site-nav a {
+        padding-block: 0.375rem;
+        border-bottom: 2px solid transparent;
+        color: var(--muted);
+    }
+
+    .site-nav a:hover {
+        color: var(--ink);
+    }
+
+    .site-nav a[aria-current] {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    .site-menu {
+        position: relative;
+    }
+
+    .site-menu summary {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.625rem;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .site-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .site-menu .menu {
+        width: 15rem;
+        border: 1px solid var(--line);
+        font-weight: 500;
+    }
+
+    .site-menu a[aria-current] {
+        color: var(--accent);
+    }
+
+    .site-footer {
+        border-top: 1px solid var(--line);
+        background: var(--sky);
+    }
+
+    .footer-links {
+        display: grid;
+        align-content: start;
+        justify-items: start;
+    }
+
+    .footer-links h2 {
+        margin-bottom: 0.25rem;
+        font-weight: 600;
+    }
+
+    .footer-links a {
+        padding-block: 0.375rem;
+        color: var(--muted);
+    }
+
+    .footer-links a:hover {
+        color: var(--accent);
+    }
+
+    .body-text {
+        font-family: 'Alata', var(--font-sans);
+    }
+
+    .page-title,
+    .section-title {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    .page-title {
+        font-size: 2.25rem;
+    }
+
+    .section-title {
+        font-size: 1.625rem;
+    }
+
+    .card {
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--surface);
+    }
+
+    .card.sky {
+        background: var(--sky);
+    }
+
+    .photo-cards {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .photo-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .photo-card img {
+        width: 100%;
+        height: 11rem;
+        object-fit: cover;
+    }
+
+    .city-card {
+        display: grid;
+        gap: 0.125rem;
+        height: 100%;
+        padding: 0.875rem 1rem;
+        transition: border-color 0.12s;
+    }
+
+    .city-card:hover {
+        border-color: var(--accent);
+    }
+
+    .tag {
+        display: inline-block;
+        padding: 0.25rem 0.625rem;
+        border-radius: 999px;
+        background: var(--tag);
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .tag-btn {
+        min-height: 2.25rem;
+        padding-inline: 1rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+
+    .tag-btn[aria-pressed='true'] {
+        border-color: var(--button-line);
+        background: var(--button);
+        color: var(--on-accent);
+    }
+
+    .side {
+        display: grid;
+        gap: 1rem;
+        padding: 1.25rem 1rem 1rem;
+    }
+
+    .side .tag-btn {
+        padding-inline: 0.75rem; /* dördü telefonda tek satıra sığar */
+    }
+
+    .slogan {
+        display: grid;
+        gap: 0.375rem;
+    }
+
+    /* Slogan hep uzayın üstünde durur; telefonda bölümün zemini de koyudur. */
+    .slogan {
+        color: #dfe5f8;
+    }
+
+    .slogan-title {
+        font-size: clamp(2.5rem, 12.5vw, 3.25rem);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+    }
+
+    .slogan-shine {
+        display: block;
+        width: fit-content;
+        padding-bottom: 0.1em;
+        background: linear-gradient(100deg, var(--shine)) 0 0 / 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        white-space: nowrap;
+        animation: shine 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes shine {
+        to {
+            background-position: 100% 0;
         }
     }
 
-    .notice .link {
-        min-height: 2.75rem;
+    .preview {
+        display: grid;
+        gap: 0.875rem;
+        padding: 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--surface);
+    }
+
+    .preview-item {
+        display: grid;
+        gap: 0.125rem;
+        width: 100%;
+        text-align: left;
+    }
+
+    .preview-item:hover strong {
+        text-decoration: underline;
+    }
+
+    .community {
+        display: grid;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        border: 1px solid var(--line);
+        border-radius: 1.5rem;
+        background: var(--sky);
+    }
+
+    .prose-page {
+        max-width: 44rem;
+        line-height: 1.6;
+    }
+
+    .prose-page h1 {
+        margin-bottom: 0.5rem;
+        font-size: 1.75rem;
+        font-weight: 600;
+    }
+
+    .prose-page h2 {
+        margin: 2rem 0 0.25rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+    .prose-page p,
+    .prose-page ul {
+        margin-block: 0.5rem;
+    }
+
+    .prose-page ul {
+        padding-left: 1.25rem;
+        list-style: disc;
+    }
+
+    @media (min-width: 48rem) {
+        .site-wide {
+            padding-inline: 1.5rem;
+        }
+
+        .site-nav {
+            display: flex;
+        }
+
+        .site-menu {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .photo-cards {
+            gap: 1.5rem;
+        }
+
+        .photo-card img {
+            height: 16rem;
+        }
+
+        /* Süzgeç tek fotoğraf bırakınca kart satırı doldurur: resim solda, yazı sağda. */
+        .is-single .photo-card {
+            flex-direction: row;
+        }
+
+        .is-single .photo-card img {
+            width: 55%;
+            height: 18rem;
+        }
+
+        .hero {
+            height: clamp(41rem, calc(100svh - var(--header-h) - 2.5rem), 52rem);
+        }
+
+        .side {
+            --edge: max(1rem, calc((100% - 80rem) / 2 + 1.5rem));
+
+            position: absolute;
+            z-index: 5;
+            inset: 1.25rem var(--edge) 1.25rem auto; /* dikey ortalı */
+            width: var(--card-w);
+            height: fit-content;
+            margin-block: auto;
+            padding: 0;
+            pointer-events: none;
+        }
+
+        .side button,
+        .preview {
+            pointer-events: auto;
+        }
+
+        /* Yazı uzayın üstünde beyaz, yakınlaşınca altına gelen açık haritada koyudur. */
+        .slogan {
+            transition: color 0.3s;
+        }
+
+        .slogan-title {
+            font-size: 2.75rem;
+        }
+
+        .side.is-near .slogan {
+            color: var(--ink);
+        }
+
+        [data-theme='light'] .is-near .slogan-shine {
+            --shine: #2f5fb8, #6a5bd6 28%, #433b9e 52%, #2b7cc4 78%, #2f5fb8;
+        }
+
+        .preview {
+            box-shadow: var(--shadow);
+        }
+
+        .drawer-open .side {
+            visibility: hidden;
+        }
+
+        .community {
+            grid-template-columns: 1fr auto;
+            padding: 2rem;
+        }
+    }
+
+    @media (min-width: 64rem) {
+        .globe-section {
+            --card-w: 24rem;
+        }
+
+        .slogan-title {
+            font-size: 3.375rem;
+        }
+
+        .photo-cards:not(.is-single) {
+            grid-template-columns: 7fr 5fr;
+        }
     }
 
     /* ---- Hesap ---- */
@@ -1260,7 +1786,7 @@
         min-width: 1.5rem;
         padding: 0.125rem 0.4375rem;
         border-radius: 999px;
-        background: var(--accent);
+        background: var(--button);
         color: var(--on-accent);
         font-size: 0.8125rem;
         font-weight: 700;
@@ -1388,6 +1914,7 @@
     *,
     ::before,
     ::after {
+        animation: none !important;
         transition-duration: 0.01ms !important;
     }
 }

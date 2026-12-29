@@ -76,6 +76,7 @@ Alpine.data('rotam', () => ({
     regions: {}, // yüklenen ülkeler: kod -> bölge kodları
     away: false, // Türkiye odağından uzaklaşıldı mı
     farthest: false,
+    near: false, // kürenin çevresindeki uzay görünmeyecek kadar yakın
     tip: { show: false, name: '', detail: '', x: 0, y: 0 },
     toast: '',
     toastOpen: false,
@@ -91,7 +92,6 @@ Alpine.data('rotam', () => ({
     drafts: data.authenticated ? readDrafts() : {},
     draftSafe: true, // tarayıcı taslağı saklayabildi mi
     resuming: null, // yer yüklenince açılacak taslak
-    infoOpen: false,
     marking: false, // hızlı işaretleme: dokunulan yer hemen boyanır
     user: data.user ?? { name: '', email: '' },
     account: { section: '', saved: false, name: '', email: '', current_password: '', password: '', password_confirmation: '', errors: {}, busy: false },
@@ -108,6 +108,7 @@ Alpine.data('rotam', () => ({
     review: { open: false, status: 'pending', ...data.reviews, items: [], loading: false, busy: false, error: '' },
     search: { open: false, query: '', results: [], cursor: 0, ready: false, error: '' },
     listOpen: false,
+    adviceZone: 'all', // ana sayfadaki tavsiye kartları: all, tr, world
     detail: { plate: null, memories: [], loading: false, error: '' }, // listede içine girilen il
     target: null, // listeden seçilen, panel yüklenince gösterilecek anı
 
@@ -144,7 +145,7 @@ Alpine.data('rotam', () => ({
     /** Haritada tavsiye balonu duran yerler; bölgesinde tavsiye olan ülke de işaretlenir. */
     get advisedPlaces() { return [...new Set(this.advised.flatMap((plate) => [plate, countryOf(plate) ?? plate]))]; },
     /** Hesap düğmesindeki nokta: üyenin veya yöneticinin bakması gereken bir şey var */
-    get hasNews() { return this.newDecisions + this.review.pending + this.review.reported > 0; },
+    get hasNews() { return this.newDecisions + this.review.pending + this.review.reported + data.unreadMessages > 0; },
     /** Gidilen, anısı veya tavsiyesi olan yerler. */
     get listedPlaces() {
         return Object.keys(this.states).filter((plate) => this.stateOf(plate).is_visited || this.states[plate].memories_count > 0 || this.states[plate].advice_count > 0);
@@ -173,13 +174,13 @@ Alpine.data('rotam', () => ({
     get notice() {
         if (this.marking) return 'marking';
         if (this.active || this.listOpen) return null;
-        if (this.infoOpen) return 'info';
         return this.pendingDraft ? 'draft' : null;
     },
     get draftText() { return this.form ? this.formText() : ''; },
     get saveLabel() { return this.busy ? 'Kaydediliyor…' : 'Anıyı kaydet'; },
 
     init() {
+        history.scrollRestoration = 'manual'; // pencereler geçmişte adım tutar; kapanınca sayfa zıplamasın
         this.loadMap();
 
         this.$watch('counterText', () => {
@@ -215,12 +216,15 @@ Alpine.data('rotam', () => ({
             this.openAuth(data.authMode);
         });
 
-        // Mobilde harita, içeriği kadar yükselen il panelinin üstünde kalan alana sığar.
-        if (this.$refs.drawer) {
-            new ResizeObserver(() => {
-                document.documentElement.style.setProperty('--drawer-h', `${this.$refs.drawer.offsetHeight}px`);
-            }).observe(this.$refs.drawer);
-        }
+        // Mobilde küre, içeriği kadar yükselen il panelinin üstünde kalan alana sığar.
+        const covered = new ResizeObserver(() => {
+            const { drawer, hero } = this.$refs;
+            const below = innerHeight - hero.offsetTop - hero.offsetHeight; // kürenin altında görünen sayfa
+            document.documentElement.style.setProperty('--drawer-h', `${Math.max(0, drawer.offsetHeight - below)}px`);
+        });
+        covered.observe(this.$refs.drawer);
+        covered.observe(this.$refs.hero);
+        window.addEventListener('scroll', () => this.closeBelowSlogan(), { passive: true });
 
         // Girişten önce tıklanan il, giriş sonrası doğrudan açılır.
         const plate = new URLSearchParams(location.search).get('il');
@@ -337,7 +341,7 @@ Alpine.data('rotam', () => ({
         if (plate === this.active || this.busy || !this.confirmDiscard()) return;
 
         this.closeForm();
-        this.marking = this.infoOpen = false;
+        this.marking = false;
         this.target = null;
         this.placeTab = 'advice';
         this.active = this.shown = plate;
@@ -350,14 +354,19 @@ Alpine.data('rotam', () => ({
         this.hover(null);
         map?.select(plate);
         map?.reveal(plate);
+        this.showGlobe();
         this.$refs.drawerScroll.scrollTop = 0;
         this.$nextTick(() => this.$refs.drawer.focus({ preventScroll: true }));
         this.load();
     },
 
+    /** Sayfanın altındayken yer seçilince küre yeniden görünür. */
+    showGlobe() {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    },
+
     /** Mobilde panel açıkken haritaya dokunmak onu kapatır; sürükleme ve yakınlaştırma açık bırakır. */
     onMapTap(plate) {
-        this.infoOpen = false;
         if (this.marking) this.markPlace(plate);
         else if (this.active && !wideScreen.matches) this.close();
         else if (plate) this.select(plate);
@@ -374,13 +383,25 @@ Alpine.data('rotam', () => ({
         if (viaKeyboard) document.querySelector(`[data-plate-code="${plate}"]`)?.focus({ preventScroll: true });
     },
 
+    /** Karttaki çarpı: kart kapanır, dünya ilk açıldığı boyuta döner. */
+    closeAndZoomOut(viaKeyboard = false) {
+        this.close(viaKeyboard);
+        if (!this.active && !viaKeyboard) map?.overview();
+    },
+
+    /** Telefonda sayfa sloganın altına inince yer paneli kapanır, yoksa alttaki bölümleri örter. Yazılan anı açık kalır. */
+    closeBelowSlogan() {
+        if (!this.active || this.form || wideScreen.matches || document.querySelector('dialog[open]')) return;
+        const panelTop = innerHeight - this.$refs.drawer.offsetHeight;
+        if (this.$refs.slogan.getBoundingClientRect().bottom < panelTop) this.closeAndZoomOut();
+    },
+
     onEscape() {
         if (document.querySelector('dialog[open]')) return; // <dialog> kendi kapanır
         if (this.listOpen && this.detail.plate) this.backToProvinces();
         else if (this.listOpen) this.closeList(true);
         else if (this.menuOpen) this.menuOpen = false;
         else if (this.marking) this.marking = false;
-        else if (this.infoOpen) this.infoOpen = false;
         else this.close(true);
     },
 
@@ -390,7 +411,7 @@ Alpine.data('rotam', () => ({
     get depth() {
         const { plate } = this.detail;
         const list = this.listOpen ? 1 + (plate ? (parentOf(plate) ? 2 : 1) : 0) : 0;
-        return list + [this.auth.open, this.search.open, this.share.open, this.advice.open, this.review.open, this.profile.open, this.profile.edit, this.marking, this.infoOpen, this.menuOpen, this.active, this.form].filter(Boolean).length;
+        return list + [this.auth.open, this.search.open, this.share.open, this.advice.open, this.review.open, this.profile.open, this.profile.edit, this.marking, this.menuOpen, this.active, this.form].filter(Boolean).length;
     },
 
     /** Geçmişteki adım sayısını açık pencerelerle eşitler; düğmeyle kapatılanlar boşa geri basışı bırakmaz. */
@@ -440,7 +461,6 @@ Alpine.data('rotam', () => ({
         } else if (this.search.open) this.closeSearch();
         else if (this.menuOpen) this.menuOpen = false;
         else if (this.marking) this.marking = false;
-        else if (this.infoOpen) this.infoOpen = false;
         else if (this.listOpen && this.detail.plate) this.backToProvinces();
         else if (this.listOpen) this.closeList();
         else if (this.form) { if (!this.busy) this.discardForm(); }
@@ -536,7 +556,7 @@ Alpine.data('rotam', () => ({
 
     openList() {
         this.detail.plate = null;
-        this.marking = this.infoOpen = false;
+        this.marking = false;
         this.listOpen = true;
         this.menuOpen = false;
         this.$nextTick(() => this.$refs.memoryList.focus({ preventScroll: true }));
@@ -632,7 +652,7 @@ Alpine.data('rotam', () => ({
         this.close();
         if (this.active) return; // kaydedilmemiş anı yüzünden kapanmadı
         this.closeList();
-        this.menuOpen = this.infoOpen = false;
+        this.menuOpen = false;
         this.marking = true;
     },
 
@@ -828,18 +848,6 @@ Alpine.data('rotam', () => ({
             return;
         }
         keys.forEach((key) => this.dropDraft(key));
-    },
-
-    toggleInfo() {
-        if (this.infoOpen) {
-            this.infoOpen = false;
-            return;
-        }
-        this.close();
-        if (this.active) return; // kaydedilmemiş anı yüzünden kapanmadı
-        this.closeList();
-        this.menuOpen = this.marking = false;
-        this.infoOpen = true;
     },
 
     formText() {
@@ -1237,6 +1245,7 @@ Alpine.data('rotam', () => ({
 
     /** Açık listelerdeki kullanıcı adı ve küçük resim de yenilenir. */
     syncAuthor(username, changes) {
+        if (username === this.user?.username) Object.assign(this.user, changes);
         for (const { items } of [this.placeAdvice, this.advice, this.review, this.profile]) {
             items.forEach((item) => { if (item.username === username) Object.assign(item, changes); });
         }
@@ -1291,7 +1300,7 @@ Alpine.data('rotam', () => ({
     onProfileClosed() {
         this.profile.open = false;
         this.profile.edit = null;
-        if (data.profile) document.title = `${data.brand}: gezdiğin yerleri haritada boya`; // bağlantıyla açılan sayfanın başlığı üyenin adıdır
+        if (data.profile) document.title = `${data.brand}: gezginlerin haritası ve tavsiyeleri`; // bağlantıyla açılan sayfanın başlığı üyenin adıdır
         for (const { id, likes, dislikes, my_vote, is_saved, is_reported } of this.profile.items) {
             for (const list of [this.advice, this.placeAdvice]) {
                 const same = list.items.find((item) => item.id === id);
